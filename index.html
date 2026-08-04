@@ -1,961 +1,463 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HerbalAI — травы и кристаллы</title>
-<meta name="description" content="HerbalAI — травы, кристаллы, аффирмации и дыхательные практики для спокойствия и настроения. Не медицинские рекомендации.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HerbalAI — травы и кристаллы для душевной гармонии</title>
+
+<script>
+/* Заглушка, если картинка не загрузится */
+function placeholder(emoji, label) {
+  var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'>" +
+    "<rect width='100%' height='100%' fill='#e8f0e2'/>" +
+    "<text x='50%' y='48%' font-size='70' text-anchor='middle'>" + emoji + "</text>" +
+    "<text x='50%' y='78%' font-size='22' fill='#5a7052' text-anchor='middle' font-family='sans-serif'>" + label + "</text></svg>";
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+</script>
+
 <style>
-:root{
- --ink:#f3f5ee;
- --muted:#cdd5c4;
- --line:rgba(255,255,255,.14);
- --panel:rgba(22,26,17,.60);
- --gold:#d9b45c;
- --gold-text:#eed396;
- --green:#8fbb7a;
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-height: 100vh; overflow-x: hidden; }
+
+/* ===== Динамичный фон: ваше фото + градиент + листики ===== */
+.bg-photo { position: fixed; inset: 0; z-index: -3; background: url('bg.jpg') center/cover no-repeat; }
+.bg-gradient {
+  position: fixed; inset: 0; z-index: -2;
+  background: linear-gradient(120deg, rgba(243,247,236,.9), rgba(232,240,226,.87), rgba(247,243,232,.9), rgba(234,242,228,.87));
+  background-size: 300% 300%;
+  animation: gradientMove 18s ease infinite;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;
- font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
- color:var(--ink);
- background-color:#141a10;
- background-image:linear-gradient(rgba(13,17,9,.55),rgba(13,17,9,.74)),url('bg.jpg');
- background-size:cover;
- background-position:center;
- background-attachment:fixed;
- min-height:100vh;
+@keyframes gradientMove { 0% {background-position:0% 50%} 50% {background-position:100% 50%} 100% {background-position:0% 50%} }
+#leaves { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.leaf { position: absolute; top: -10%; opacity: .45; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(115vh) rotate(360deg); } }
+
+/* ===== Шапка ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; padding: 14px 24px;
+  background: rgba(255,255,255,.85); backdrop-filter: blur(8px);
+  box-shadow: 0 2px 14px rgba(90,112,82,.12);
 }
-#bgLeaves{
- position:fixed;
- inset:0;
- pointer-events:none;
- overflow:hidden;
- z-index:0;
-}
-.leaf{
- position:absolute;
- opacity:.22;
- animation:leafFloat linear infinite;
-}
-@keyframes leafFloat{
- from{transform:translateY(108vh) rotate(0deg)}
- to{transform:translateY(-14vh) rotate(360deg)}
-}
-header{
- position:sticky;
- top:0;
- z-index:10;
- background:rgba(12,14,9,.82);
- backdrop-filter:blur(10px);
- -webkit-backdrop-filter:blur(10px);
- border-bottom:1px solid rgba(255,255,255,.08);
-}
-.topbar{
- max-width:1120px;
- margin:0 auto;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:16px;
- flex-wrap:wrap;
- padding:14px 22px;
-}
-.logo{
- font-weight:800;
- font-size:22px;
- color:#fff;
-}
-.nav{
- display:flex;
- gap:6px;
- flex-wrap:wrap;
-}
-.tab-btn{
- border:0;
- background:transparent;
- padding:10px 16px;
- border-radius:999px;
- cursor:pointer;
- color:var(--muted);
- font-weight:600;
- transition:.2s ease;
-}
-.tab-btn:hover{
- color:#fff;
- background:rgba(255,255,255,.08);
-}
-.tab-btn.active{
- background:rgba(255,255,255,.16);
- color:#fff;
-}
-.shell{
- position:relative;
- z-index:1;
- max-width:1120px;
- margin:0 auto;
- padding:26px 18px 60px;
-}
-.card{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:26px;
- padding:26px;
- backdrop-filter:blur(14px);
- -webkit-backdrop-filter:blur(14px);
- box-shadow:0 20px 50px rgba(0,0,0,.35);
-}
-.page{
- display:none;
- animation:fade .35s ease;
-}
-.page.active{
- display:block;
-}
-@keyframes fade{
- from{opacity:0;transform:translateY(10px)}
- to{opacity:1;transform:translateY(0)}
-}
-h1,h2,h3{
- color:#fff;
- line-height:1.15;
- margin:0 0 12px;
-}
-h1{
- font-size:clamp(32px,6vw,56px);
- font-weight:800;
-}
-h2{
- font-size:32px;
- font-weight:800;
-}
-.hero p{
- font-size:18px;
- color:var(--muted);
- max-width:860px;
- line-height:1.65;
-}
-.help-title{
- margin-top:24px;
- font-size:22px;
-}
-.warning{
- background:rgba(64,50,20,.35);
- border:1px solid rgba(217,180,92,.55);
- color:var(--gold-text);
- border-radius:20px;
- padding:16px 18px;
- line-height:1.6;
- margin-top:16px;
-}
-.quick-buttons{
- display:flex;
- flex-wrap:wrap;
- gap:10px;
- margin:14px 0;
-}
-.state-btn,
-.practice-btn{
- background:rgba(255,255,255,.08);
- border:1px solid rgba(255,255,255,.2);
- color:var(--ink);
- padding:12px 16px;
- border-radius:999px;
- cursor:pointer;
- transition:.2s ease;
-}
-.state-btn:hover,
-.practice-btn:hover{
- background:rgba(255,255,255,.16);
- transform:translateY(-1px);
-}
-.primary{
- background:linear-gradient(135deg,#e4c06a,#c99a3f);
- color:#241b09;
- border:0;
- padding:14px 20px;
- border-radius:16px;
- font-size:16px;
- font-weight:700;
- cursor:pointer;
- box-shadow:0 10px 26px rgba(0,0,0,.35);
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
- gap:18px;
- margin-top:18px;
-}
-.herb-line{
- margin:6px 0;
- line-height:1.55;
-}
-.badge{
- display:inline-flex;
- padding:8px 12px;
- border-radius:999px;
- background:rgba(143,187,122,.18);
- color:#cfe6c2;
- font-weight:700;
- margin-bottom:12px;
-}
-.chat-box{
- height:430px;
- overflow-y:auto;
- background:rgba(0,0,0,.28);
- border-radius:22px;
- padding:18px;
- border:1px solid var(--line);
- margin:16px 0;
-}
-.msg{
- margin:10px 0;
- padding:14px 16px;
- border-radius:20px;
- line-height:1.6;
- max-width:88%;
-}
-.msg.bot{
- background:rgba(255,255,255,.09);
- border:1px solid rgba(255,255,255,.12);
- border-bottom-left-radius:8px;
-}
-.msg.user{
- margin-left:auto;
- background:linear-gradient(135deg,#e4c06a,#c99a3f);
- color:#241b09;
- font-weight:600;
- border-bottom-right-radius:8px;
-}
-.msg.bot ul{
- margin:8px 0 0 18px;
- padding:0;
-}
-.msg.bot li{
- margin:6px 0;
-}
-.poem{
- font-size:17px;
- line-height:1.7;
-}
-.input-row{
- display:flex;
- gap:10px;
- margin-top:14px;
- flex-wrap:wrap;
-}
-.input-row input{
- flex:1;
- min-width:220px;
- border:1px solid rgba(255,255,255,.2);
- border-radius:16px;
- padding:14px 16px;
- background:rgba(255,255,255,.08);
- font-size:16px;
- color:var(--ink);
- outline:none;
-}
-.input-row input::placeholder{
- color:var(--muted);
-}
-.input-row input:focus{
- border-color:var(--gold);
-}
-details{
- background:rgba(255,255,255,.06);
- border:1px solid rgba(217,180,92,.35);
- border-radius:18px;
- padding:12px 14px;
- margin:12px 0;
-}
-summary{
- cursor:pointer;
- font-weight:700;
- color:var(--gold-text);
-}
-.hidden{
- display:none !important;
-}
-.small{
- font-size:13px;
- color:var(--muted);
- line-height:1.6;
-}
-.stars{
- color:var(--gold);
- letter-spacing:2px;
- font-size:18px;
-}
-.review-name{
- font-weight:800;
- color:#fff;
- margin:8px 0 6px;
-}
-footer{
- margin:34px 0 10px;
- text-align:center;
- color:rgba(255,255,255,.55);
- font-size:14px;
- line-height:1.6;
-}
-@media(max-width:760px){
- .topbar{justify-content:center}
- .hero p{font-size:16px}
- .chat-box{height:340px}
- .msg{max-width:100%}
- h2{font-size:26px}
+.logo { font-size: 1.35rem; font-weight: 700; color: #5a7052; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab-btn { border: none; background: transparent; padding: 8px 14px; border-radius: 999px; cursor: pointer; color: #5a7052; font-size: .95rem; transition: .25s; }
+.tab-btn:hover { background: rgba(123,160,91,.15); }
+.tab-btn.active { background: #7ba05b; color: #fff; box-shadow: 0 4px 12px rgba(123,160,91,.35); }
+
+/* ===== Вкладки ===== */
+.container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+.tab { display: none; animation: fadeIn .5s ease; }
+.tab.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ===== Главная ===== */
+.hero { text-align: center; padding: 55px 12px 28px; }
+.hero h1 { font-size: 3rem; color: #5a7052; letter-spacing: 1px; }
+.hero-sub { max-width: 640px; margin: 14px auto 26px; font-size: 1.08rem; line-height: 1.6; }
+.cta-btn { background: #7ba05b; color: #fff; border: none; padding: 14px 28px; border-radius: 999px; font-size: 1rem; cursor: pointer; box-shadow: 0 6px 18px rgba(123,160,91,.4); transition: .25s; }
+.cta-btn:hover { transform: translateY(-2px); }
+.disclaimer { background: #fff8e6; border: 1px solid #eadfb8; border-radius: 16px; padding: 14px 18px; margin: 0 auto 30px; max-width: 800px; line-height: 1.55; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 20px; }
+.feature-card { background: #fff; border-radius: 20px; padding: 26px 20px; text-align: center; box-shadow: 0 8px 24px rgba(90,112,82,.12); font-size: 2.2rem; }
+.feature-card h3 { font-size: 1.15rem; margin: 8px 0 6px; color: #5a7052; }
+.feature-card p { font-size: .92rem; line-height: 1.5; }
+
+.section-title { text-align: center; font-size: 2rem; color: #5a7052; margin-top: 16px; }
+.section-sub { text-align: center; color: #6b7a62; margin: 8px 0 26px; }
+
+/* ===== Карточки трав и кристаллов ===== */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 24px; }
+.card { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 24px rgba(90,112,82,.12); transition: transform .3s; }
+.card:hover { transform: translateY(-4px); }
+.card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+.card-body { padding: 18px 20px 22px; }
+.card-body h3 { color: #5a7052; margin-bottom: 8px; }
+.card-body p { line-height: 1.55; font-size: .95rem; }
+.card-body h4 { margin: 12px 0 6px; color: #7ba05b; font-size: .9rem; text-transform: uppercase; letter-spacing: .5px; }
+.card-body ul { padding-left: 18px; }
+.card-body li { margin: 4px 0; line-height: 1.45; font-size: .93rem; }
+
+/* ===== ИИ-ассистент ===== */
+.assistant-box { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(90,112,82,.12); max-width: 820px; margin: 0 auto; }
+.state-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 16px; }
+.state-btn { background: #eef3e6; border: 1px solid #cfdcc2; color: #5a7052; padding: 9px 16px; border-radius: 999px; cursor: pointer; transition: .25s; }
+.state-btn:hover { background: #7ba05b; color: #fff; }
+.safety-checks { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 16px; font-size: .9rem; color: #6b7a62; }
+.safety-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.chat-input-row { display: flex; gap: 10px; }
+.chat-input-row input { flex: 1; padding: 12px 16px; border-radius: 999px; border: 1px solid #cfdcc2; font-size: 1rem; outline: none; background: #fbfdf8; }
+.chat-input-row input:focus { border-color: #7ba05b; }
+#send-btn { background: #7ba05b; border: none; color: #fff; padding: 12px 22px; border-radius: 999px; cursor: pointer; }
+#send-btn:hover { filter: brightness(1.07); }
+
+#answer-area { margin-top: 20px; }
+.answer-card { background: #f6faf1; border: 1px solid #dcead0; border-radius: 16px; padding: 18px 20px; animation: fadeIn .4s ease; }
+.ans-query { font-size: .85rem; color: #8a9a80; margin-bottom: 10px; }
+.ans-block { margin-bottom: 12px; }
+.ans-block h4 { color: #5a7052; margin-bottom: 4px; }
+.ans-block p { line-height: 1.55; }
+.affirmation { font-style: italic; color: #6d5f9e; }
+.ans-warning { background: #fff3f0; border: 1px solid #eccfc4; border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; line-height: 1.5; }
+.practice-btn { background: #eef3e6; border: 1px solid #cfdcc2; border-radius: 999px; padding: 8px 16px; cursor: pointer; color: #5a7052; margin-top: 4px; }
+.practice-box { margin-top: 12px; background: #eaf4ea; border-radius: 12px; padding: 12px 16px; }
+.practice-box h4 { color: #5a7052; margin-bottom: 4px; }
+.hidden { display: none; }
+.ans-note { margin-top: 12px; font-size: .78rem; color: #9aa891; }
+
+/* ===== История ===== */
+.ghost-btn { background: transparent; border: 1px solid #cfdcc2; color: #5a7052; border-radius: 999px; padding: 8px 16px; cursor: pointer; display: block; margin: 0 auto 20px; }
+.history-item { background: #fff; border-radius: 14px; padding: 14px 18px; margin: 0 auto 12px; max-width: 820px; box-shadow: 0 4px 14px rgba(90,112,82,.08); }
+.history-time { font-size: .8rem; color: #9aa891; }
+.history-state { color: #7ba05b; font-weight: 600; }
+.history-empty { text-align: center; color: #8a9a80; padding: 30px 0; }
+
+/* ===== О нас / отзывы ===== */
+.about-box { background: #fff; border-radius: 20px; padding: 26px; max-width: 800px; margin: 0 auto; box-shadow: 0 8px 24px rgba(90,112,82,.12); line-height: 1.65; }
+.about-box p { margin-bottom: 12px; }
+.review-card { background: #fff; border-radius: 20px; padding: 22px; box-shadow: 0 8px 24px rgba(90,112,82,.12); line-height: 1.55; }
+.review-card .stars { color: #e0b64f; margin-bottom: 8px; }
+.review-card span { display: block; margin-top: 10px; color: #8a9a80; font-size: .9rem; }
+
+.site-footer { text-align: center; padding: 22px 14px; color: #8a9a80; font-size: .85rem; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 2.2rem; }
+  .chat-input-row { flex-direction: column; }
+  .site-header { justify-content: center; }
 }
 </style>
 </head>
 <body>
-<div id="bgLeaves"></div>
 
-<header>
- <div class="topbar">
-  <div class="logo">🌿✨ HerbalAI</div>
+  <!-- Динамичный фон -->
+  <div class="bg-photo"></div>
+  <div class="bg-gradient"></div>
+  <div id="leaves"></div>
 
-  <nav class="nav" aria-label="Вкладки">
-    <button class="tab-btn active" data-page="home">Главная</button>
-    <button class="tab-btn" data-page="herbs">Травы</button>
-    <button class="tab-btn" data-page="crystals">Кристаллы</button>
-    <button class="tab-btn" data-page="assistant">ИИ-ассистент</button>
-    <button class="tab-btn" data-page="about">О нас</button>
-    <button class="tab-btn" data-page="reviews">Отзывы</button>
-  </nav>
- </div>
-</header>
+  <header class="site-header">
+    <div class="logo">🌿 HerbalAI</div>
+    <nav class="nav">
+      <button class="tab-btn active" data-tab="home">Главная</button>
+      <button class="tab-btn" data-tab="herbs">Травы</button>
+      <button class="tab-btn" data-tab="crystals">Кристаллы</button>
+      <button class="tab-btn" data-tab="assistant">ИИ-ассистент</button>
+      <button class="tab-btn" data-tab="history">История</button>
+      <button class="tab-btn" data-tab="about">О нас</button>
+      <button class="tab-btn" data-tab="reviews">Отзывы</button>
+    </nav>
+  </header>
 
-<div class="shell">
-<main>
-<section id="home" class="page active">
- <div class="hero card">
-  <h1>HerbalAI — место для мягких вечеров</h1>
+  <main class="container">
 
-  <p>
-   Здравствуйте! Как приятно, что вы заглянули 🌿
-   Здесь собраны простые травяные рецепты и кристаллы для атмосферы.
-   Выберите состояние или спросите помощника — он предложит тёплый ритуал,
-   рецепт заваривания и мягкое напоминание о бережности.
-  </p>
+    <!-- ГЛАВНАЯ -->
+    <section id="home" class="tab active">
+      <div class="hero">
+        <h1>HerbalAI</h1>
+        <p class="hero-sub">Ваш проводник в мире трав и кристаллов: мягкие рецепты чая, камни-талисманы и аффирмации для спокойствия и настроения.</p>
+        <button class="cta-btn" data-goto="assistant">✨ Спросить ИИ-ассистента</button>
+      </div>
+      <div class="disclaimer">
+        ⚠️ <b>Важно:</b> сайт не предназначен для лечения. Все материалы носят ознакомительный характер — для успокоения, настроения и создания уютной атмосферы. При проблемах со здоровьем обращайтесь к врачу.
+      </div>
+      <div class="features">
+        <div class="feature-card">🌿<h3>Травы</h3><p>Описания, свойства и картинки — всё по блокам.</p></div>
+        <div class="feature-card">💎<h3>Кристаллы</h3><p>Камни-талисманы с описаниями и фото.</p></div>
+        <div class="feature-card">🧘<h3>Практики</h3><p>Дыхательные упражнения по кнопке в ассистенте.</p></div>
+      </div>
+    </section>
 
-  <div class="warning">
-   ⚠️ Важно: материалы сайта не являются медицинскими рекомендациями и не предназначены для лечения.
-   Это ритуалы для уюта, расслабления и эмоционального комфорта.
-   При беременности, хронических заболеваниях, приёме лекарств или плохом самочувствии обращайтесь к врачу.
-  </div>
+    <!-- ТРАВЫ -->
+    <section id="herbs" class="tab">
+      <h2 class="section-title">🌿 Травы</h2>
+      <p class="section-sub">Описание и полезные свойства каждой травы.</p>
+      <div class="cards-grid" id="herbs-grid"></div>
+    </section>
 
-  <h3 class="help-title">С чем помочь сегодня?</h3>
-  <div class="quick-buttons" id="homeQuick"></div>
- </div>
-</section>
+    <!-- КРИСТАЛЛЫ -->
+    <section id="crystals" class="tab">
+      <h2 class="section-title">💎 Кристаллы</h2>
+      <p class="section-sub">Описание камней-талисманов.</p>
+      <div class="cards-grid" id="crystals-grid"></div>
+    </section>
 
-<section id="herbs" class="page">
- <div class="card">
-  <h2>🌿 Травы и рецепты</h2>
-  <p>
-   Ниже — реальные рецепты из базы: пропорции, температура воды и время настаивания.
-   Перед применением всегда проверяйте противопоказания.
-  </p>
- </div>
+    <!-- ИИ-АССИСТЕНТ -->
+    <section id="assistant" class="tab">
+      <h2 class="section-title">✨ ИИ-ассистент</h2>
+      <p class="section-sub">Выберите состояние или опишите его своими словами. Каждый новый запрос начинается заново.</p>
+      <div class="assistant-box">
+        <div class="state-buttons">
+          <button class="state-btn" data-state="stress">Стресс</button>
+          <button class="state-btn" data-state="insomnia">Бессонница</button>
+          <button class="state-btn" data-state="fatigue">Усталость</button>
+          <button class="state-btn" data-state="blues">Хандра</button>
+          <button class="state-btn" data-state="relax">Расслабление</button>
+        </div>
+        <div class="safety-checks">
+          <label><input type="checkbox" id="chk-pregnancy"> Беременность</label>
+          <label><input type="checkbox" id="chk-meds"> Принимаю лекарства</label>
+          <label><input type="checkbox" id="chk-chronic"> Хронические заболевания</label>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Например: не могу уснуть, много тревожных мыслей…">
+          <button id="send-btn">Спросить</button>
+        </div>
+        <div id="answer-area"></div>
+      </div>
+    </section>
 
- <div class="grid" id="herbGrid"></div>
-</section>
+    <!-- ИСТОРИЯ -->
+    <section id="history" class="tab">
+      <h2 class="section-title">🕰 История запросов</h2>
+      <p class="section-sub">Здесь сохраняются все ваши обращения к ассистенту.</p>
+      <button id="clear-history" class="ghost-btn">Очистить историю</button>
+      <div id="history-list"></div>
+    </section>
 
-<section id="crystals" class="page">
- <div class="card">
-  <h2>💎 Кристаллы</h2>
-  <p>Камни-талисманы, аффирмации и ритуалы для поддержки настроения.</p>
- </div>
+    <!-- О НАС -->
+    <section id="about" class="tab">
+      <h2 class="section-title">🌱 О нас</h2>
+      <div class="about-box">
+        <p>HerbalAI — уютный проект о травах и кристаллах. Мы верим, что минутка спокойствия важна каждому: чашка тёплого травяного чая, красивый камень и добрая аффирмация способны сделать день мягче.</p>
+        <p>ИИ-ассистент отвечает строго по нашим базам данных: подбирает рецепт заваривания, камень-талисман и аффирмацию под ваше состояние, а по кнопке — дыхательную практику.</p>
+        <p><b>Мы не лечим.</b> Всё на сайте — для успокоения, настроения и атмосферы. Беременным, принимающим лекарства и людям с хроническими заболеваниями советуем консультироваться с врачом перед тем, как пробовать травы.</p>
+      </div>
+    </section>
 
- <div class="grid" id="crystalGrid"></div>
-</section>
+    <!-- ОТЗЫВЫ -->
+    <section id="reviews" class="tab">
+      <h2 class="section-title">💬 Отзывы</h2>
+      <div class="cards-grid">
+        <div class="review-card"><div class="stars">★★★★★</div><p>«Часто запрашиваю вечерние рецепты у ассистента — чай из ромашки с лавандой чудесный, а аффирмации реально поднимают настроение 🌼»</p><span>— Алёна, 27</span></div>
+        <div class="review-card"><div class="stars">★★★★★</div><p>«Обожаю вкладку про кристаллы! Выбрала себе аметист. Сайт очень уютный, как маленькое зелёное святилище.»</p><span>— Мария, 34</span></div>
+        <div class="review-card"><div class="stars">★★★★★</div><p>«Удобный ассистент: нажимаю „Стресс" — получаю готовый рецепт и дыхательную практику. Просто и приятно.»</p><span>— Дмитрий, 41</span></div>
+        <div class="review-card"><div class="stars">★★★★★</div><p>«Красивый дизайн, плавающие листики на фоне завораживают. Захожу за новыми рецептами снова и снова!»</p><span>— Ольга, 22</span></div>
+      </div>
+    </section>
 
-<section id="assistant" class="page">
- <div class="card">
-  <h2>🤖 ИИ-ассистент</h2>
+  </main>
 
-  <div class="warning">
-   Я даю подсказки только для настроения, спокойствия и ритуалов.
-   Это не медицинские рекомендации.
-  </div>
-
-  <div id="chat" class="chat-box" aria-live="polite"></div>
-
-  <div class="quick-buttons" id="quickStates"></div>
-
-  <div class="input-row">
-   <input id="userInput" type="text" placeholder="Например: стресс, не могу уснуть, усталость, хандра..." autocomplete="off">
-   <button id="sendBtn" class="primary">Отправить</button>
-  </div>
-
-  <p class="small">
-   Если в сообщении упомянуты беременность, приём лекарств, хронические болезни или возраст до 18 лет,
-   ассистент не даст рецепт и порекомендует обратиться к специалисту.
-  </p>
- </div>
-</section>
-
-<section id="about" class="page">
- <div class="card">
-  <h2>🌿 О нас</h2>
-  <p>
-   HerbalAI — это спокойное пространство, где травы, кристаллы, аффирмации и дыхательные практики соединяются в мягкие ритуалы для настроения.
-  </p>
-  <p>
-   Мы не лечим и не ставим диагнозы. Сервис создан, чтобы помочь человеку замедлиться, выбрать красивый ритуал и почувствовать больше опоры.
-  </p>
-
-  <div class="warning">
-   <strong>Предупреждение:</strong> все материалы не являются медицинской рекомендацией.
-   При любых проблемах со здоровьем, беременности, кормлении, приёме препаратов и в детском возрасте консультируйтесь с врачом.
-  </div>
- </div>
-
- <div class="card" style="margin-top:18px;">
-  <h3>Как работает ассистент</h3>
-  <ul>
-   <li>Понимает запрос: «стресс», «усталость», «бессонница», «йога», «хандра» и похожие формулировки.</li>
-   <li>Отвечает тепло и поэтично: описывает чай, даёт совет по завариванию и напоминание о бережности.</li>
-   <li>Подбирает камень, аффирмацию и ритуал из базы кристаллов.</li>
-   <li>Показывает противопоказания из базы безопасности.</li>
-   <li>Может добавить дыхательную практику по кнопке.</li>
-  </ul>
- </div>
-</section>
-
-<section id="reviews" class="page">
- <div class="card">
-  <h2>💬 Отзывы</h2>
-  <p>Ниже — примеры отзывов. Позже вы сможете заменить их на свои.</p>
- </div>
-
- <div class="grid" id="reviewsGrid"></div>
-</section>
-</main>
-
-<footer>
- © HerbalAI • Сервис не является медицинской рекомендацией • Только для успокоения, настроения и самопознания
-</footer>
-</div>
+  <footer class="site-footer">
+    HerbalAI · Создано для спокойствия и настроения · Не является медицинской рекомендацией
+  </footer>
 
 <script>
-const SAFETY_PHRASE = "⚠️ Я заметил, что ваш запрос касается состояния здоровья или чувствительного периода (беременность, детский возраст, хронические болезни). В предоставленных документах нет информации для таких случаев. Пожалуйста, обратитесь к врачу-фитотерапевту! Я могу предложить только общий чай для настроения без лечебных целей.";
+/* =========== БАЗА: ТРАВЫ =========== */
+const HERBS = [
+  { name: 'Ромашка', emoji: '🌼', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/237b21c4a-1487-4c2f-b8cd-9bd83c2ad3954491.png',
+    desc: 'Одна из самых любимых и мягких трав. Ромашковый чай обладает нежным, слегка медовым вкусом и подходит для тихих вечеров, когда хочется тепла и уюта.',
+    benefits: ['Помогает расслабиться после насыщенного дня', 'Мягко успокаивает перед сном', 'Хорошо сочетается с другими травами в сборах'] },
+  { name: 'Мята', emoji: '🍃', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/337b21c4a-1487-4c2f-b8cd-9bd83c2ad3952221.png',
+    desc: 'Ароматная трава с прохладным, освежающим вкусом. Мяту добавляют в чай для лёгкости и свежести, а её аромат ассоциируется со спокойствием и ясностью.',
+    benefits: ['Освежает и помогает «проветрить» голову', 'Способствует расслаблению в вечернее время', 'Отлично сочетается с мелиссой и ромашкой'] },
+  { name: 'Лаванда', emoji: '💜', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/737b21c4a-1487-4c2f-b8cd-9bd83c2ad3957100.png',
+    desc: 'Растение с нежными фиолетовыми цветами и узнаваемым успокаивающим ароматом. В травяных чаях лаванда дарит цветочные нотки и ощущение покоя.',
+    benefits: ['Аромат помогает замедлиться и дышать глубже', 'Ассоциируется с отдыхом и спокойным сном', 'Придаёт чаю мягкий цветочный вкус'] },
+  { name: 'Мелисса', emoji: '🌱', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/237b21c4a-1487-4c2f-b8cd-9bd83c2ad3951215.png',
+    desc: 'Её часто называют «лимонной мятой» за лёгкий цитрусовый аромат. Мелисса известна как трава хорошего настроения и спокойной радости.',
+    benefits: ['Поднимает настроение и дарит ощущение лёгкости', 'Хороша для вечернего отдыха', 'Свежий лимонный вкус нравится многим'] },
+  { name: 'Иван-чай', emoji: '🌸', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/437b21c4a-1487-4c2f-b8cd-9bd83c2ad3958605.png',
+    desc: 'Традиционный русский напиток с мягким, чуть сладковатым вкусом. Иван-чай часто заваривают вместо обычного чая для уютных и тихих вечеров.',
+    benefits: ['Помогает замедлиться и отдохнуть', 'Не содержит кофеина — подходит для вечера', 'Мягкая основа для травяных смесей'] },
+  { name: 'Чабрец (тимьян)', emoji: '🌾', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/437b21c4a-1487-4c2f-b8cd-9bd83c2ad3952746.png',
+    desc: 'Пряная трава с тёплым, душистым ароматом. Чай с чабрецом согревает и создаёт ощущение домашнего уюта, особенно в холодное время года.',
+    benefits: ['Дарит ощущение тепла и уюта', 'Пряный аромат поднимает настроение', 'Хорош с мёдом и лимоном'] }
+];
 
-const GENERAL_RULES = "Общие правила: при индивидуальной непереносимости не использовать; при острых состояниях — к врачу; при приёме лекарств, беременности и кормлении — только после врача; детям до 12 лет — только по назначению; при хронических заболеваниях дозировку снижают в 2 раза.";
+/* =========== БАЗА: КРИСТАЛЛЫ (без аффирмаций и ритуалов) =========== */
+const CRYSTALS = [
+  { name: 'Аметист', emoji: '🔮', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/037b21c4a-1487-4c2f-b8cd-9bd83c2ad3952141.png',
+    desc: 'Фиолетовая разновидность кварца. С древних времён аметист считается камнем спокойствия и ясности мыслей. Его прохладный сиреневый цвет радует глаз, поэтому его часто выбирают для уголков отдыха и медитации.' },
+  { name: 'Розовый кварц', emoji: '🌸', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/437b21c4a-1487-4c2f-b8cd-9bd83c2ad3955171.png',
+    desc: 'Нежно-розовый камень, который часто называют «камнем нежности». Розовый кварц символизирует любовь к себе и окружающим, тепло и внутреннюю мягкость.' },
+  { name: 'Горный хрусталь', emoji: '💎', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/537b21c4a-1487-4c2f-b8cd-9bd83c2ad3954375.png',
+    desc: 'Прозрачный, чистый кварц — символ ясности и «свежести» мыслей. Горный хрусталь ценят за лёгкость, блеск и ощущение чистоты, которое он привносит в пространство.' },
+  { name: 'Цитрин', emoji: '☀️', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/337b21c4a-1487-4c2f-b8cd-9bd83c2ad3955833.png',
+    desc: 'Солнечный камень тёплого золотистого оттенка. Цитрин ассоциируется с хорошим настроением, бодростью и ощущением изобилия. Он ярко и праздненно выглядит в любой коллекции.' },
+  { name: 'Нефрит', emoji: '🟢', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/537b21c4a-1487-4c2f-b8cd-9bd83c2ad3958469.png',
+    desc: 'Зелёный камень с мягким шелковистым блеском. Нефрит символизирует равновесие, спокойствие и устойчивость. На Востоке его веками почитали как камень мудрости и гармонии.' },
+  { name: 'Лунный камень', emoji: '🌙', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/237b21c4a-1487-4c2f-b8cd-9bd83c2ad3958038.png',
+    desc: 'Камень с нежным перламутровым сиянием, будто подсвеченный изнутри лунным светом. Лунный камень ассоциируется с интуицией, мягкостью и тихими, спокойными сновидениями.' }
+];
 
-const ALLERGY_NOTE = "🌼 Бережно: перед первой чашкой проверьте травы на аллергию — капля настоя на сгиб локтя. При непереносимости не пейте. Это ритуал для настроения, а не лечение. 💛";
-
-const HERB_WARNINGS = {
- "Мелисса": "Гипотония; беременность и кормление — только после врача; аллергия на Яснотковые; не перед управлением транспортом; при приёме более 3 недель делайте перерыв 7 дней.",
- "Пустырник": "Беременность — запрещён; гипотензия; брадикардия; обострение гастрита и язвы; не сочетать с алкоголем и седативными без контроля врача.",
- "Ромашка аптечная": "Аллергия на сложноцветные; 1 триместр — осторожно; усиливает антикоагулянты; дети до 3 лет — только по назначению; при длительном приёме может снижать усвоение железа.",
- "Лаванда": "Беременность 1–2 триместр; лактация; аллергия на эфирные масла; не сочетать внутрь с йодом и железом; не более 3 чашек в день.",
- "Имбирь": "Желчнокаменная болезнь; гастрит с повышенной кислотностью и язва; гипертония; антикоагулянты; 3 триместр беременности; не употреблять вечером.",
- "Лимонник": "Гипертония; эпилепсия; бессонница и перевозбуждение; беременность и кормление; язва в обострении; принимать утром, не более 1 чашки в день.",
- "Куркума": "Желчнокаменная болезнь; беременность в высоких дозах; антикоагулянты; препараты при диабете; пониженная свёртываемость; осторожно с препаратами железа.",
- "Шиповник": "Гастрит с повышенной кислотностью; тромбофлебит и склонность к тромбам; беременность — ограниченно и не в 1 триместре; камни в почках; после приёма полоскать рот водой.",
- "Мята перечная": "Рефлюкс; беременность в высоких дозах; лактация; пониженное давление; дети до 5 лет; мужчинам не употреблять ежедневно в высоких дозах."
+/* =========== БАЗА АССИСТЕНТА =========== */
+const STATES = {
+  stress: { title: 'Стресс и напряжение',
+    keywords: ['стресс','тревог','нерв','напряж','волну','пережива','беспоко'],
+    recipe: 'Ромашка + лаванда: по 1 ч. л. каждой травы на стакан (250 мл) воды около 90°C. Настаивайте под крышкой 10–15 минут, процедите. Пейте медленно, маленькими глотками.',
+    crystal: 'Аметист — камень спокойствия и ясности мыслей.',
+    affirmation: 'Я вдыхаю спокойствие и выдыхаю напряжение.',
+    practice: 'Дыхание 4–7–8: вдох носом на 4 счёта, задержка на 7, медленный выдох ртом на 8. Повторите 4 цикла.' },
+  insomnia: { title: 'Бессонница',
+    keywords: ['сон','уснуть','бессон','спать','проснул','ночью'],
+    recipe: 'Мелисса + мята + ромашка: 1 ч. л. смеси на 250 мл горячей воды (около 90°C), настаивать 15 минут. Пить тёплым за 30–40 минут до сна.',
+    crystal: 'Лунный камень — камень мягкости и тихих снов.',
+    affirmation: 'Я разрешаю себе отдохнуть и отпустить день.',
+    practice: 'Удлинённый выдох: вдох носом на 4 счёта, выдох ртом на 6–8 счётов. 5–7 циклов, затем мысленно расслабьте лицо, плечи, руки.' },
+  fatigue: { title: 'Усталость',
+    keywords: ['устал','сил нет','измот','вымот','утомил','разбит','обессил'],
+    recipe: 'Иван-чай + чабрец: по 1 ч. л. на 300 мл горячей воды, настаивать 10–12 минут. Хорошо пить с мёдом утром или днём.',
+    crystal: 'Цитрин — солнечный камень тепла и бодрости.',
+    affirmation: 'Мои силы восстанавливаются с каждым вдохом.',
+    practice: 'Бодрящее дыхание: вдох на 4 счёта, выдох на 4 счёта, 10 циклов; завершите лёгкой потягушкой рук и плеч.' },
+  blues: { title: 'Хандра',
+    keywords: ['хандр','груст','тоск','печал','уныл','плохо','настроен'],
+    recipe: 'Мята + мелисса + щепотка чабреца: на 250 мл горячей воды, настаивать 10–15 минут. Аромат этого чая мягко поднимает настроение.',
+    crystal: 'Розовый кварц — камень нежности и заботы о себе.',
+    affirmation: 'Я отношусь к себе с теплом и заботой.',
+    practice: 'Практика «Тепло»: положите ладонь на грудь, сделайте 5 медленных вдохов, представляя, как по телу разливается тепло.' },
+  relax: { title: 'Расслабление',
+    keywords: ['расслаб','йога','медитац','отдых','спокой','пауза','гибкост'],
+    recipe: 'Лаванда + мята: по 0,5 ч. л. на 250 мл воды около 90°C, настаивать 10 минут. Чай для осознанной паузы.',
+    crystal: 'Нефрит — камень равновесия и спокойствия.',
+    affirmation: 'Я здесь и сейчас, в гармонии с собой.',
+    practice: 'Квадратное дыхание: вдох 4 — пауза 4 — выдох 4 — пауза 4. Повторите 6–8 циклов в удобной позе.' }
 };
 
-const HERB_KEYWORDS = {
- "мелисс": "Мелисса",
- "пустырник": "Пустырник",
- "ромашк": "Ромашка аптечная",
- "лаванд": "Лаванда",
- "имбир": "Имбирь",
- "лимонник": "Лимонник",
- "куркум": "Куркума",
- "шиповник": "Шиповник",
- "мят": "Мята перечная"
-};
+const SAFETY_TEXT = 'Вы указали особое состояние (беременность / лекарства / хронические заболевания). Пожалуйста, проконсультируйтесь с врачом, прежде чем пробовать травы — даже у мягких трав есть противопоказания. Сайт не предназначен для лечения.';
 
-const STONES = [
- {
-  name:"Аметист",
-  emoji:"🔮",
-  element:"Вода",
-  property:"снимает тревогу, проясняет ум, защищает от стресса",
-  affirmation:"Я отпускаю тревогу. Мой разум ясен и спокоен",
-  ritual:"Положи аметист на область третьего глаза на 2 минуты во время заваривания чая."
- },
- {
-  name:"Сердолик",
-  emoji:"🔥",
-  element:"Огонь",
-  property:"даёт энергию, мотивацию, возвращает радость движения",
-  affirmation:"Во мне течёт сила жизни. Я действую с лёгкостью",
-  ritual:"Носи сердолик в кармане в течение дня после чаепития."
- },
- {
-  name:"Лунный камень",
-  emoji:"🌙",
-  element:"Вода",
-  property:"успокаивает ум перед сном, помогает отпустить дневные заботы",
-  affirmation:"Я доверяю ночи. Мой сон глубок и целителен",
-  ritual:"Положи лунный камень под подушку на ночь."
- },
- {
-  name:"Янтарь",
-  emoji:"☀️",
-  element:"Солнце",
-  property:"согревает суставы, придаёт гибкость телу и уму",
-  affirmation:"Я текуч и гибок. Свет солнца наполняет каждую клетку",
-  ritual:"Массаж запястий и локтей янтарём перед практикой йоги."
- },
- {
-  name:"Цитрин",
-  emoji:"🌞",
-  element:"Солнце / Воздух",
-  property:"поднимает настроение, разгоняет хандру, привлекает радость",
-  affirmation:"Свет наполняет меня. Я выбираю радость здесь и сейчас",
-  ritual:"Положи цитрин на подоконник на солнце на час до чаепития."
- }
-];
+/* =========== ВКЛАДКИ =========== */
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.id === id));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.goto)));
 
-const STATES = [
- {
-  id:"stress",
-  title:"Стресс",
-  emoji:"🌙",
-  keywords:["стресс","стрес","тревог","тревож","нерв","напряж","беспоко","паник","успоко","волную"],
-  herbs:[
-   {name:"Мелисса", amount:"2 части"},
-   {name:"Пустырник", amount:"1 часть"}
-  ],
-  temp:"80°C",
-  time:"7 минут",
-  taste:"Мягкий, успокаивающий",
-  stone:"Аметист",
-  poetic:"Этот чай — как тёплый плед для души: горсть мелиссы подарит мягкую тишину, а щепотка пустырника укачает тревогу. 🌿 Он пахнет спокойствием и нежно обнимает изнутри.",
-  brew:"Заварите травы водой около 80°C и дайте им помедлить 7 минут под крышечкой — так настой раскроется мягко и успокаивающе. 🍵",
-  practice:{
-   name:"Дыхание «4-6»",
-   technique:"Сядь удобно. Закрой глаза. Вдох носом на 4 счёта. Задержка на 2 счёта. Выдох ртом на 6 счётов.",
-   duration:"2 минуты (примерно 10–12 циклов).",
-   effect:"Активирует парасимпатическую систему, замедляет пульс."
+/* =========== ЛИСТИКИ НА ФОНЕ =========== */
+(function makeLeaves() {
+  const box = document.getElementById('leaves');
+  const emojis = ['🍃', '🌿', '🍀', '🌸'];
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span');
+    s.className = 'leaf';
+    s.textContent = emojis[i % emojis.length];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = (14 + Math.random() * 18) + 'px';
+    s.style.animationDuration = (12 + Math.random() * 18) + 's';
+    s.style.animationDelay = (-Math.random() * 20) + 's';
+    box.appendChild(s);
   }
- },
- {
-  id:"fatigue",
-  title:"Усталость / Упадок сил",
-  emoji:"⚡",
-  keywords:["устал","упадок","сил нет","нет сил","вял","энерг","выгора","истощ","сонлив"],
-  herbs:[
-   {name:"Имбирь", amount:"корень, 1 см свежего или 1 ч.л. сухого"},
-   {name:"Лимонник", amount:"ягоды, 1 ч.л."}
-  ],
-  temp:"90°C",
-  time:"5 минут",
-  taste:"Острый, бодрящий, с кислинкой",
-  stone:"Сердолик",
-  poetic:"В этой чашке живёт маленький костёр: ломтик имбиря разожжёт огонь бодрости, а несколько ягод лимонника подарят лёгкий, уверенный шаг. 🌿 Чай искрится и зовёт действовать.",
-  brew:"Заваривайте горячей водой около 90°C и настаивайте 5 минут; пейте утром, чтобы день зазвенел энергией. 🍵",
-  practice:{
-   name:"«Качели» (капалабхати)",
-   technique:"Сделай энергичный выдох ртом (резко, толчком), вдох – самопроизвольный, расслабленный. Делай серию из 20 толчков, затем спокойное дыхание. Повтори 3 серии.",
-   duration:"2 минуты.",
-   effect:"Взбадривает, насыщает мозг кислородом."
-  }
- },
- {
-  id:"insomnia",
-  title:"Бессонница",
-  emoji:"🌜",
-  keywords:["бессонниц","бессониц","заснуть","не сплю","не могу спать","сон","ноч","сном","просыпа"],
-  herbs:[
-   {name:"Ромашка аптечная", amount:"2 части"},
-   {name:"Лаванда", amount:"1 часть"}
-  ],
-  temp:"70°C",
-  time:"10 минут",
-  taste:"Нежный, цветочный",
-  stone:"Лунный камень",
-  poetic:"Этот чай — колыбельная для мыслей: горсть ромашки укрывает нежным покоем, а веточка лаванды баюкает, как шелест ночного сада. 🌿 Одна тёплая чашка — и день отпускает.",
-  brew:"Заваривайте бережно, водой около 70°C, и дайте настояться 10 минут; пейте тёплым за час до сна. 🍵",
-  practice:{
-   name:"«Океан» (уджайи)",
-   technique:"Дыши через слегка суженную гортань (чуть напряги связки, чтобы выдох звучал как шум прибоя). Вдох и выдох равны по длительности (например, по 5 счётов). Слушай свой звук.",
-   duration:"2 минуты.",
-   effect:"Убаюкивает, отключает внутренний диалог."
-  }
- },
- {
-  id:"yoga",
-  title:"Йога / Гибкость / Восстановление",
-  emoji:"🧘",
-  keywords:["йога","гибкост","растяж","асан","восстанов","практик","тело","сустав"],
-  herbs:[
-   {name:"Куркума", amount:"1 ч.л. порошка"},
-   {name:"Имбирь", amount:"0,5 ч.л."}
-  ],
-  temp:"85°C",
-  time:"6 минут",
-  taste:"Пряный, согревающий",
-  stone:"Янтарь",
-  poetic:"В этом настое — солнечная гибкость: щепотка куркумы золотит тело изнутри, а искорка имбиря разогревает, как утреннее солнце. 🌿 Тело скажет спасибо за каждое движение.",
-  brew:"Заварите водой около 85°C и настаивайте 6 минут; пейте тёплым перед практикой, чтобы движения лились мягче. 🍵",
-  practice:{
-   name:"«Тягучее дыхание» (для асанов)",
-   technique:"На вдохе – тянись вверх (позвоночник удлиняется), на выдохе – мягко скручивайся или наклоняйся. Синхронизируй движение с дыханием.",
-   duration:"2 минуты (в течение 2-3 асан).",
-   effect:"Улучшает эластичность мышц и внимание к телу."
-  }
- },
- {
-  id:"blues",
-  title:"Хандра / Осенняя тоска",
-  emoji:"🌤️",
-  keywords:["хандр","тоск","осен","груст","апат","плох","настроен","серость","радост","печал"],
-  herbs:[
-   {name:"Шиповник", amount:"плоды, 2 ч.л."},
-   {name:"Мята перечная", amount:"1 ч.л."}
-  ],
-  temp:"80°C",
-  time:"8 минут",
-  taste:"Кисло-сладкий, освежающий",
-  stone:"Цитрин",
-  poetic:"Этот чай — как лучик в пасмурный день: горсть шиповника подарит кислую-сладкую радость, а листик мяты освежит мысли, как первый ветерок. 🌿 Серость тает с каждым глотком.",
-  brew:"Заваривайте водой около 80°C и настаивайте 8 минут; после чашки прополощите рот водой, чтобы беречь эмаль. 🍵",
-  practice:{
-   name:"«Дыхание с улыбкой»",
-   technique:"Сделай вдох. На выдохе мягко растяни губы в лёгкой улыбке и направь тепло этой улыбки в область солнечного сплетения. Представь, что с каждым выдохом уходит серость.",
-   duration:"2 минуты.",
-   effect:"Поднимает настроение на биохимическом уровне (за счёт выработки дофамина)."
-  }
- }
-];
+})();
 
-const REVIEWS = [
- {
-  name:"Анна",
-  stars:"★★★★★",
-  text:"Очень красивый сайт. Понравилось, что есть предупреждение о здоровье и противопоказания. Выбрала рецепт для спокойного вечера, всё понятно расписано."
- },
- {
-  name:"Мария",
-  stars:"★★★★★",
-  text:"Ассистент вежливый и тёплый. Подобрал камень и аффирмацию. Отдельное спасибо за кнопку с дыхательной практикой."
- },
- {
-  name:"Ольга",
-  stars:"★★★★☆",
-  text:"Приятный дизайн и удобные вкладки. Пользуюсь как подсказкой для настроения, не для лечения. Всё работает быстро."
- },
- {
-  name:"Дмитрий",
-  stars:"★★★★★",
-  text:"Сайт выглядит современно. Понравилось, что рецепты берутся из базы. Удобно читать противопоказания."
- },
- {
-  name:"Екатерина",
-  stars:"★★★★★",
-  text:"Очень атмосферно: цветы на фоне, полупрозрачные карточки. Вкладка с кристаллами вдохновляет."
- },
- {
-  name:"Ирина",
-  stars:"★★★★☆",
-  text:"Хороший помощник для расслабления. Важно, что есть напоминание обратиться к врачу."
- }
-];
+/* =========== КАРТОЧКИ =========== */
+document.getElementById('herbs-grid').innerHTML = HERBS.map(h => `
+  <article class="card">
+    <img src="${h.img}" alt="${h.name}" loading="lazy" onerror="this.onerror=null;this.src=placeholder('${h.emoji}','${h.name}')">
+    <div class="card-body">
+      <h3>${h.emoji} ${h.name}</h3>
+      <p>${h.desc}</p>
+      <h4>Полезные свойства</h4>
+      <ul>${h.benefits.map(b => '<li>' + b + '</li>').join('')}</ul>
+    </div>
+  </article>`).join('');
 
-function createLeaves(){
- const bg = document.getElementById("bgLeaves");
- const symbols = ["🍃","","✨",""];
+document.getElementById('crystals-grid').innerHTML = CRYSTALS.map(c => `
+  <article class="card">
+    <img src="${c.img}" alt="${c.name}" loading="lazy" onerror="this.onerror=null;this.src=placeholder('${c.emoji}','${c.name}')">
+    <div class="card-body">
+      <h3>${c.emoji} ${c.name}</h3>
+      <p>${c.desc}</p>
+    </div>
+  </article>`).join('');
 
- for(let i=0;i<14;i++){
-  const leaf=document.createElement("div");
-  leaf.className="leaf";
-  leaf.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  leaf.style.left=Math.random()*100+"vw";
-  leaf.style.fontSize=(14+Math.random()*28)+"px";
-  leaf.style.animationDuration=(16+Math.random()*22)+"s";
-  leaf.style.animationDelay=(-Math.random()*24)+"s";
-  bg.appendChild(leaf);
- }
+/* =========== ИИ-АССИСТЕНТ (каждый запрос — заново) =========== */
+const answerArea = document.getElementById('answer-area');
+const chatInput = document.getElementById('chat-input');
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+function detectState(text) {
+  const t = text.toLowerCase();
+  for (const key in STATES) {
+    if (STATES[key].keywords.some(k => t.includes(k))) return key;
+  }
+  return null;
+}
+function getSafety() {
+  return document.getElementById('chk-pregnancy').checked ||
+         document.getElementById('chk-meds').checked ||
+         document.getElementById('chk-chronic').checked;
 }
 
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active", b.dataset.page===id));
- window.scrollTo({top:0, behavior:"smooth"});
+function handleQuery(text, forcedState) {
+  if (!text.trim()) return;
+  const stateKey = forcedState || detectState(text);
+
+  answerArea.innerHTML = ''; // старый ответ стирается — запрос начинается заново
+
+  if (!stateKey) {
+    answerArea.innerHTML = `
+      <div class="answer-card">
+        <div class="ans-query">Ваш запрос: «${escapeHtml(text)}»</div>
+        <div class="ans-block"><p>Я отвечаю строго по своей базе данных. Пожалуйста, выберите состояние кнопками выше или опишите его словами: <b>стресс, бессонница, усталость, хандра, расслабление</b>.</p></div>
+      </div>`;
+    return;
+  }
+
+  const s = STATES[stateKey];
+  answerArea.innerHTML = `
+    <div class="answer-card">
+      <div class="ans-query">Ваш запрос: «${escapeHtml(text)}» · Состояние: <b>${s.title}</b></div>
+      ${getSafety() ? '<div class="ans-warning">⚠️ ' + SAFETY_TEXT + '</div>' : ''}
+      <div class="ans-block"><h4>🌿 Рецепт заваривания</h4><p>${s.recipe}</p></div>
+      <div class="ans-block"><h4>💎 Камень-талисман</h4><p>${s.crystal}</p></div>
+      <div class="ans-block"><h4>🌟 Аффирмация</h4><p class="affirmation">«${s.affirmation}»</p></div>
+      <button class="practice-btn">🌬 Добавить дыхательную практику</button>
+      <div class="practice-box hidden"><h4>🧘 Практика</h4><p>${s.practice}</p></div>
+      <div class="ans-note">Не является медицинской рекомендацией.</div>
+    </div>`;
+
+  const pbtn = answerArea.querySelector('.practice-btn');
+  const pbox = answerArea.querySelector('.practice-box');
+  pbtn.onclick = () => {
+    pbox.classList.toggle('hidden');
+    pbtn.textContent = pbox.classList.contains('hidden') ? '🌬 Добавить дыхательную практику' : '🌬 Скрыть практику';
+  };
+
+  saveHistory(text, s.title);
+  renderHistory();
 }
 
-document.addEventListener("click", function(e){
- const pageBtn=e.target.closest("[data-page]");
- if(pageBtn && pageBtn.dataset.page){
-  showPage(pageBtn.dataset.page);
-  return;
- }
+document.querySelectorAll('.state-btn').forEach(b =>
+  b.addEventListener('click', () => handleQuery(b.textContent, b.dataset.state)));
+document.getElementById('send-btn').addEventListener('click', () => { handleQuery(chatInput.value); chatInput.value = ''; });
+chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') { handleQuery(chatInput.value); chatInput.value = ''; } });
 
- const stateBtn=e.target.closest("[data-state]");
- if(stateBtn){
-  const state=STATES.find(s=>s.id===stateBtn.dataset.state);
-  if(!state) return;
-  showPage("assistant");
-  addUser(state.title);
-  setTimeout(()=>addBot(stateAnswerHTML(state)), 300);
- }
+/* =========== ИСТОРИЯ ЗАПРОСОВ =========== */
+function saveHistory(q, stateTitle) {
+  const h = JSON.parse(localStorage.getItem('herbalai_history') || '[]');
+  h.unshift({
+    t: new Date().toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit' }),
+    q, s: stateTitle
+  });
+  localStorage.setItem('herbalai_history', JSON.stringify(h.slice(0, 50)));
+}
+function renderHistory() {
+  const list = document.getElementById('history-list');
+  const h = JSON.parse(localStorage.getItem('herbalai_history') || '[]');
+  if (!h.length) {
+    list.innerHTML = '<p class="history-empty">История пока пуста. Задайте первый вопрос ИИ-ассистенту ✨</p>';
+    return;
+  }
+  list.innerHTML = h.map(item => `
+    <div class="history-item">
+      <div class="history-time">${item.t} · <span class="history-state">${item.s}</span></div>
+      <div>«${escapeHtml(item.q)}»</div>
+    </div>`).join('');
+}
+document.getElementById('clear-history').addEventListener('click', () => {
+  if (confirm('Очистить всю историю запросов?')) {
+    localStorage.removeItem('herbalai_history');
+    renderHistory();
+  }
 });
 
-function stoneByName(name){
- return STONES.find(s=>s.name===name) || {name:"",emoji:"💎",element:"",property:"",affirmation:"",ritual:""};
-}
-
-function warningsListHTML(state){
- return state.herbs
-  .map(h=>HERB_WARNINGS[h.name])
-  .filter(Boolean)
-  .map(w=>`<li>${w}</li>`)
-  .join("");
-}
-
-function renderHerbs(){
- document.getElementById("herbGrid").innerHTML = STATES.map(st=>{
-  const stone=stoneByName(st.stone);
-  const herbsHTML=st.herbs.map(h=>`${h.name} — ${h.amount}`).join("<br>");
-
-  return `
-   <article class="card">
-    <div class="badge">${st.emoji} ${st.title}</div>
-
-    <p class="herb-line"><strong>Сбор:</strong><br>${herbsHTML}</p>
-
-    <p class="herb-line">
-     <strong>Вода:</strong> ${st.temp}<br>
-     <strong>Настаивать:</strong> ${st.time}<br>
-     <strong>Вкус:</strong> ${st.taste}
-    </p>
-
-    <p class="herb-line"><strong>Камень:</strong> ${stone.emoji} ${stone.name}</p>
-
-    <details>
-     <summary>Противопоказания</summary>
-     <ul>${warningsListHTML(st)}</ul>
-     <p class="small">${GENERAL_RULES}</p>
-    </details>
-   </article>
-  `;
- }).join("");
-}
-
-function renderCrystals(){
- document.getElementById("crystalGrid").innerHTML = STONES.map(s=>`
-  <article class="card">
-   <h3>${s.emoji} ${s.name}</h3>
-   <p><strong>Стихия:</strong> ${s.element}</p>
-   <p>${s.property}.</p>
-   <p><strong>Аффирмация:</strong><br>«${s.affirmation}»</p>
-   <p><strong>Ритуал:</strong> ${s.ritual}</p>
-  </article>
- `).join("");
-}
-
-function renderReviews(){
- document.getElementById("reviewsGrid").innerHTML = REVIEWS.map(r=>`
-  <article class="card">
-   <div class="stars">${r.stars}</div>
-   <div class="review-name">${r.name}</div>
-   <p>${r.text}</p>
-  </article>
- `).join("");
-}
-
-function renderQuickStates(){
- const html = STATES.map(st=>`
-  <button class="state-btn" data-state="${st.id}">${st.emoji} ${st.title}</button>
- `).join("");
-
- document.getElementById("homeQuick").innerHTML = html;
- document.getElementById("quickStates").innerHTML = html;
-}
-
-function addMessage(html, type){
- const chat=document.getElementById("chat");
- const div=document.createElement("div");
- div.className=`msg ${type}`;
-
- if(type==="user"){
-  div.textContent=html;
- } else {
-  div.innerHTML=html;
- }
-
- chat.appendChild(div);
- chat.scrollTop=chat.scrollHeight;
-}
-
-function addUser(text){
- addMessage(text, "user");
-}
-
-function addBot(html){
- addMessage(html, "bot");
-}
-
-function textHasSafety(text){
- const t=text.toLowerCase();
- const safetyRegex=/(беремен|кормл|грудн|ребен|дет[иям]|до 18|младше 18|лекарств|таблетк|препарат|болезн|хронич|гипертон|гипотон|диабет|язв|гастрит|аллерг|эпилепс|сердц|печен|почк|тромб|желч)/;
- return safetyRegex.test(t);
-}
-
-function findState(text){
- const t=text.toLowerCase();
- let best=null;
- let bestScore=0;
-
- for(const st of STATES){
-  let score=0;
-
-  if(t.includes(st.title.toLowerCase())){
-   score+=4;
-  }
-
-  for(const k of st.keywords){
-   if(t.includes(k)){
-    score += k.length >= 6 ? 3 : 2;
-   }
-  }
-
-  if(score > bestScore){
-   best=st;
-   bestScore=score;
-  }
- }
-
- return bestScore >= 2 ? best : null;
-}
-
-function findHerb(text){
- const t=text.toLowerCase();
-
- for(const key in HERB_KEYWORDS){
-  if(t.includes(key)){
-   return HERB_KEYWORDS[key];
-  }
- }
-
- return null;
-}
-
-function herbAnswer(name){
- return `
-  <p class="poem">🌿 ${name} — нежная, но с характером. Вот что важно знать о ней:</p>
-  <p><strong>Противопоказания и меры предосторожности:</strong> ${HERB_WARNINGS[name]}</p>
-  <p class="small">${GENERAL_RULES}</p>
-  <p class="small">${ALLERGY_NOTE}</p>
-  <p>Если хотите тёплый рецепт по состоянию, напишите: стресс, усталость, бессонница, йога или хандра. 💛</p>
- `;
-}
-
-function practiceHTML(practice){
- return `
-  <div class="practice hidden">
-   <p><strong>${practice.name}</strong></p>
-   <p><strong>Техника:</strong> ${practice.technique}</p>
-   <p><strong>Длительность:</strong> ${practice.duration}</p>
-   <p><strong>Эффект:</strong> ${practice.effect}</p>
-   <p class="small">Если есть беременность, хронические болезни, приём лекарств или плохое самочувствие — не выполняйте практику без консультации врача.</p>
-  </div>
- `;
-}
-
-function stateAnswerHTML(state){
- const stone=stoneByName(state.stone);
-
- return `
-  <div>
-   <p class="poem">${state.poetic}</p>
-
-   <p><strong>Совет по завариванию:</strong> ${state.brew}</p>
-
-   <p>
-    ${stone.emoji} <strong>Камень-талисман:</strong> ${stone.name} (стихия: ${stone.element}) — ${stone.property}.<br>
-    ✨ <strong>Аффирмация:</strong> «${stone.affirmation}»<br>
-    🕯️ <strong>Ритуал:</strong> ${stone.ritual}
-   </p>
-
-   <details>
-    <summary>Бережность: противопоказания</summary>
-    <ul>${warningsListHTML(state)}</ul>
-    <p class="small">${GENERAL_RULES}</p>
-   </details>
-
-   <button class="practice-btn" onclick="togglePractice(this)">🌬️ Добавить дыхательную практику</button>
-   ${practiceHTML(state.practice)}
-
-   <p class="small">${ALLERGY_NOTE}</p>
-  </div>
- `;
-}
-
-function togglePractice(btn){
- const box=btn.nextElementSibling;
- if(!box) return;
-
- const isHidden=box.classList.toggle("hidden");
- btn.textContent=isHidden ? "🌬️ Добавить дыхательную практику" : "Скрыть практику";
-}
-
-function noMatchHTML(){
- return `
-  Хм, я пока не нашёл такого состояния в своих травах 🌿
-  Я знаю: ${STATES.map(s=>s.title).join(", ")}.
-  <br><br>
-  Если вопрос о траве или противопоказании вне базы: «Не нашёл в предоставленных документах. Ничего не выдумываю».
- `;
-}
-
-function botReply(text){
- if(textHasSafety(text)){
-  addBot(SAFETY_PHRASE);
-  return;
- }
-
- const state=findState(text);
-
- if(state){
-  addBot(stateAnswerHTML(state));
-  return;
- }
-
- const herb=findHerb(text);
-
- if(herb){
-  addBot(herbAnswer(herb));
-  return;
- }
-
- addBot(noMatchHTML());
-}
-
-function sendUser(){
- const input=document.getElementById("userInput");
- const text=input.value.trim();
-
- if(!text) return;
-
- addUser(text);
- input.value="";
-
- setTimeout(()=>botReply(text), 350);
-}
-
-document.getElementById("sendBtn").addEventListener("click", sendUser);
-
-document.getElementById("userInput").addEventListener("keydown", function(e){
- if(e.key==="Enter") sendUser();
-});
-
-createLeaves();
-renderHerbs();
-renderCrystals();
-renderReviews();
-renderQuickStates();
-
-addBot("Привет! Я ваш добрый фито-помощник 🌿 Выберите состояние кнопкой или напишите своими словами — подскажу тёплый чай, камень-талисман и аффирмацию для настроения.");
+renderHistory();
 </script>
 </body>
 </html>
