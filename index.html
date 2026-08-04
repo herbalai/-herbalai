@@ -38,6 +38,15 @@ body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-
   animation: fall linear infinite;
 }
 @keyframes fall { to { transform: translateY(115vh) rotate(360deg); } }
+#embers { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; display: none; }
+body.evening #embers { display: block; }
+body.evening #leaves { display: none; }
+.ember {
+  position: absolute; bottom: -12px; width: 6px; height: 6px; border-radius: 50%;
+  background: #ffb35c; box-shadow: 0 0 8px 2px rgba(255,150,60,.55);
+  opacity: .7; animation: rise linear infinite;
+}
+@keyframes rise { to { transform: translateY(-115vh) translateX(34px); opacity: 0; } }
 
 /* ===== Шапка ===== */
 .site-header {
@@ -54,6 +63,7 @@ body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-
 .tab-btn.active { background: #7ba05b; color: #fff; box-shadow: 0 4px 12px rgba(123,160,91,.35); }
 .theme-btn { border: none; background: transparent; font-size: 1.25rem; cursor: pointer; padding: 6px 12px; border-radius: 999px; transition: .25s; }
 .theme-btn:hover { background: rgba(123,160,91,.15); }
+.theme-btn.active { background: rgba(217,160,91,.3); }
 
 /* ===== Вкладки ===== */
 .container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
@@ -76,7 +86,7 @@ body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-
 
 /* ===== Карусели ===== */
 .slider { display: flex; align-items: center; gap: 10px; max-width: 1040px; margin: 0 auto; }
-.slider-window { overflow: hidden; flex: 1; }
+.slider-window { overflow: hidden; flex: 1; touch-action: pan-y; }
 .slider-track { display: flex; transition: transform .5s ease; }
 .slide { min-width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 4px; }
 .arrow {
@@ -90,7 +100,6 @@ body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-
 .dot.active { background: #7ba05b; transform: scale(1.25); }
 @media (max-width: 860px) { .slide { grid-template-columns: 1fr; } .arrow { flex-basis: 38px; width: 38px; height: 38px; } }
 
-/* ===== Анимация карточек при листании ===== */
 @keyframes cardIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
 .card-in { animation: cardIn .55s ease backwards; }
 
@@ -104,6 +113,9 @@ body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-
 .card-body h4 { margin: 12px 0 6px; color: #7ba05b; font-size: .85rem; text-transform: uppercase; letter-spacing: .5px; }
 .card-body ul { padding-left: 18px; }
 .card-body li { margin: 4px 0; line-height: 1.45; font-size: .9rem; }
+.shelf-btn { margin-top: 10px; background: #eef3e6; border: 1px solid #cfdcc2; border-radius: 999px; padding: 6px 12px; cursor: pointer; color: #5a7052; font-size: .82rem; transition: .25s; }
+.shelf-btn.on { background: #7ba05b; color: #fff; border-color: #7ba05b; }
+.shelf-note { text-align: center; color: #6b7a62; margin-top: 16px; font-size: .9rem; line-height: 1.5; }
 
 /* ===== Ассистент ===== */
 .assistant-box { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(90,112,82,.12); max-width: 860px; margin: 0 auto; }
@@ -133,9 +145,17 @@ body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-
 .hidden { display: none; }
 .ans-note { margin-top: 12px; font-size: .78rem; color: #9aa891; }
 
-/* ===== Ритуал дня ===== */
+.ans-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.mini-btn { background: #eef3e6; border: 1px solid #cfdcc2; border-radius: 999px; padding: 7px 14px; cursor: pointer; color: #5a7052; font-size: .85rem; transition: .25s; }
+.mini-btn:hover { background: #dcead0; }
+.mood-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; color: #6b7a62; font-size: .9rem; }
+.mood-btn { border: none; background: transparent; font-size: 1.35rem; cursor: pointer; transition: transform .2s; }
+.mood-btn:hover { transform: scale(1.3); }
+
+/* ===== Ритуал дня + сад ===== */
 .ritual-box { background: #fff; border-radius: 20px; padding: 20px 22px; max-width: 860px; margin: 18px auto 0; box-shadow: 0 8px 24px rgba(90,112,82,.12); }
 .ritual-box h3 { color: #5a7052; margin-bottom: 12px; text-align: center; }
+.streak { font-size: 1rem; color: #d9822b; margin-left: 8px; }
 .ritual-bar { height: 10px; background: #e4eeda; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
 .ritual-fill { height: 100%; width: 0; background: linear-gradient(90deg, #a8c487, #7ba05b); border-radius: 999px; transition: width .5s ease; }
 .ritual-steps { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
@@ -143,14 +163,25 @@ body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-
 .ritual-step:hover { background: #dcead0; }
 .ritual-step.done { background: #7ba05b; color: #fff; border-color: #7ba05b; }
 .ritual-arrow { color: #9aa891; }
-.ritual-note { text-align: center; margin-top: 12px; color: #7ba05b; font-weight: 600; min-height: 1.2em; }
+.garden { min-height: 56px; display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; align-items: flex-end; font-size: 1.5rem; margin: 12px 0 4px; }
+.garden span { display: inline-block; animation: growIn .6s ease backwards; }
+.garden .g-hint { font-size: .85rem; color: #9aa891; animation: none; }
+@keyframes growIn { from { transform: scale(0) translateY(12px); opacity: 0; } }
+.ritual-note { text-align: center; margin-top: 10px; color: #7ba05b; font-weight: 600; min-height: 1.2em; }
 
-/* ===== История ===== */
+/* ===== История / избранное / дневник ===== */
 .ghost-btn { background: transparent; border: 1px solid #cfdcc2; color: #5a7052; border-radius: 999px; padding: 8px 16px; cursor: pointer; display: block; margin: 0 auto 20px; }
 .history-item { background: #fff; border-radius: 14px; padding: 14px 18px; margin: 0 auto 12px; max-width: 820px; box-shadow: 0 4px 14px rgba(90,112,82,.08); }
 .history-time { font-size: .8rem; color: #9aa891; }
 .history-state { color: #7ba05b; font-weight: 600; }
 .history-empty { text-align: center; color: #8a9a80; padding: 30px 0; }
+.fav-card { background: #fff; border-radius: 16px; padding: 16px 20px; margin: 0 auto 14px; max-width: 820px; box-shadow: 0 4px 14px rgba(90,112,82,.08); position: relative; line-height: 1.55; }
+.fav-card p { margin-bottom: 8px; font-size: .93rem; }
+.fav-del { position: absolute; top: 10px; right: 12px; border: none; background: transparent; cursor: pointer; color: #b0673f; font-size: 1rem; }
+.fav-state { color: #7ba05b; font-weight: 600; font-size: .85rem; margin-bottom: 8px; }
+.diary-stats { text-align: center; font-size: 1.1rem; margin: 0 auto 18px; color: #5a7052; max-width: 640px; }
+.diary-item { background: #fff; border-radius: 12px; padding: 10px 16px; max-width: 640px; margin: 0 auto 8px; box-shadow: 0 3px 10px rgba(90,112,82,.08); display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; }
+.diary-item .d-time { color: #9aa891; font-size: .8rem; }
 
 /* ===== О нас / отзывы ===== */
 .about-box { background: #fff; border-radius: 20px; padding: 26px; max-width: 800px; margin: 0 auto; box-shadow: 0 8px 24px rgba(90,112,82,.12); line-height: 1.65; }
@@ -188,10 +219,11 @@ body.dark .practice-box h4 { color: #a8c487; }
 body.dark .hero-sub, body.dark .section-sub { color: #a9b89c; }
 body.dark .disclaimer { background: #2e2a1a; border-color: #5a4d2a; color: #e8dcae; }
 body.dark .card, body.dark .assistant-box, body.dark .about-box, body.dark .review-card,
-body.dark .review-form, body.dark .history-item, body.dark .ritual-box { background: #20261b; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+body.dark .review-form, body.dark .history-item, body.dark .ritual-box,
+body.dark .fav-card, body.dark .diary-item { background: #20261b; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
 body.dark .card-body p, body.dark .card-body li, body.dark .about-box p,
 body.dark .review-card p, body.dark .ans-block p, body.dark .practice-box p,
-body.dark .history-item { color: #c9d8bb; }
+body.dark .history-item, body.dark .fav-card p, body.dark .diary-item { color: #c9d8bb; }
 body.dark .card-body h4 { color: #8fb36f; }
 body.dark .arrow { background: rgba(32,38,27,.9); border-color: #3c4a33; color: #a8c487; }
 body.dark .arrow:hover { background: #7ba05b; color: #fff; }
@@ -205,11 +237,13 @@ body.dark .poem { color: #b6cf9e; }
 body.dark .affirmation { color: #b3a1e8; }
 body.dark .ans-warning { background: #3a2620; border-color: #6b4436; color: #f0cfc2; }
 body.dark .ans-contra { background: #332c1a; border-color: #5a4d2a; color: #e8dcae; }
-body.dark .practice-btn { background: #2a3322; border-color: #3c4a33; color: #b6cf9e; }
+body.dark .practice-btn, body.dark .mini-btn, body.dark .shelf-btn { background: #2a3322; border-color: #3c4a33; color: #b6cf9e; }
+body.dark .shelf-btn.on { background: #7ba05b; color: #fff; border-color: #7ba05b; }
 body.dark .practice-box { background: #24301d; }
 body.dark .ans-note, body.dark .history-time, body.dark .review-card span,
-body.dark .history-empty, body.dark .site-footer, body.dark .ans-query { color: #7d8a72; }
-body.dark .history-state { color: #8fb36f; }
+body.dark .history-empty, body.dark .site-footer, body.dark .ans-query,
+body.dark .shelf-note, body.dark .mood-row, body.dark .d-time { color: #7d8a72; }
+body.dark .history-state, body.dark .fav-state { color: #8fb36f; }
 body.dark .ghost-btn { border-color: #3c4a33; color: #b6cf9e; }
 body.dark .review-form input, body.dark .review-form textarea { background: #1b2116; border-color: #3c4a33; color: #dcead0; }
 body.dark .ritual-bar { background: #2a3322; }
@@ -218,6 +252,49 @@ body.dark .ritual-step:hover { background: #37452c; }
 body.dark .ritual-step.done { background: #7ba05b; color: #fff; border-color: #7ba05b; }
 body.dark .ritual-arrow { color: #7d8a72; }
 body.dark .ritual-note { color: #8fb36f; }
+body.dark .diary-stats { color: #a8c487; }
+body.dark .streak { color: #ff9d5c; }
+
+/* ===== ТИХИЙ ВЕЧЕР ===== */
+body.evening { color: #e8d5c4; }
+body.evening .bg-photo { filter: brightness(.22) sepia(.35); }
+body.evening .bg-gradient { background: linear-gradient(120deg, rgba(36,21,17,.94), rgba(45,26,19,.92), rgba(32,19,15,.94), rgba(41,24,18,.92)); }
+body.evening .site-header { background: rgba(28,16,12,.9); }
+body.evening .logo, body.evening .hero h1, body.evening .section-title, body.evening .card-body h3,
+body.evening .review-form h3, body.evening .ritual-box h3, body.evening .ans-block h4,
+body.evening .practice-box h4, body.evening .card-body h4 { color: #e0a35c; }
+body.evening .tab-btn { color: #d9b28c; }
+body.evening .tab-btn.active { background: #a05f2c; color: #fff; }
+body.evening .hero-sub, body.evening .section-sub, body.evening .card-body p, body.evening .card-body li,
+body.evening .ans-block p, body.evening .about-box p, body.evening .history-item,
+body.evening .fav-card p, body.evening .diary-item, body.evening .review-card p { color: #d9c1ac; }
+body.evening .card, body.evening .assistant-box, body.evening .about-box, body.evening .review-card,
+body.evening .review-form, body.evening .history-item, body.evening .ritual-box,
+body.evening .fav-card, body.evening .diary-item { background: #2a1b15; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+body.evening .answer-card { background: #33211a; border-color: #4a3226; }
+body.evening .poem { color: #e6c9a8; }
+body.evening .affirmation { color: #cfa8e8; }
+body.evening .disclaimer, body.evening .ans-contra { background: #33261a; border-color: #5a4326; color: #e8d3ae; }
+body.evening .ans-warning { background: #3a2018; border-color: #6b3a2a; color: #f0c9b8; }
+body.evening .state-btn, body.evening .mini-btn, body.evening .practice-btn,
+body.evening .shelf-btn, body.evening .ritual-step { background: #3a2419; border-color: #54382a; color: #d9b28c; }
+body.evening .state-btn:hover, body.evening .tab-btn:hover, body.evening .mini-btn:hover { background: rgba(160,95,44,.35); }
+body.evening .chat-input-row input, body.evening .review-form input, body.evening .review-form textarea { background: #241610; border-color: #54382a; color: #f0dcc8; }
+body.evening .practice-box { background: #3a2a1c; }
+body.evening .arrow { background: rgba(42,27,21,.9); border-color: #54382a; color: #e0a35c; }
+body.evening .dot { background: #54382a; }
+body.evening .dot.active { background: #a05f2c; }
+body.evening .ritual-bar { background: #3a2419; }
+body.evening .ritual-fill { background: linear-gradient(90deg, #d9a05b, #a05f2c); }
+body.evening .ritual-step.done, body.evening .shelf-btn.on { background: #a05f2c; color: #fff; border-color: #a05f2c; }
+body.evening .ritual-note, body.evening .diary-stats, body.evening .history-state, body.evening .fav-state { color: #d9a05b; }
+body.evening .streak { color: #ff9d5c; }
+body.evening .history-time, body.evening .ans-note, body.evening .site-footer, body.evening .review-card span,
+body.evening .history-empty, body.evening .ans-query, body.evening .shelf-note,
+body.evening .mood-row, body.evening .d-time, body.evening .ritual-arrow { color: #a98d74; }
+body.evening .ghost-btn { border-color: #54382a; color: #d9b28c; }
+body.evening .cta-btn, body.evening #send-btn { background: #a05f2c; }
+body.evening .g-hint { color: #a98d74; }
 
 @media (max-width: 640px) {
   .hero h1 { font-size: 2.2rem; }
@@ -231,6 +308,7 @@ body.dark .ritual-note { color: #8fb36f; }
   <div class="bg-photo"></div>
   <div class="bg-gradient"></div>
   <div id="leaves"></div>
+  <div id="embers"></div>
 
   <header class="site-header">
     <div class="logo" id="logo" title="На главную">HerbalAI</div>
@@ -239,11 +317,16 @@ body.dark .ritual-note { color: #8fb36f; }
       <button class="tab-btn" data-tab="herbs">Травы</button>
       <button class="tab-btn" data-tab="crystals">Кристаллы</button>
       <button class="tab-btn" data-tab="assistant">ИИ-ассистент</button>
+      <button class="tab-btn" data-tab="favs">Избранное</button>
+      <button class="tab-btn" data-tab="diary">Дневник</button>
       <button class="tab-btn" data-tab="history">История</button>
       <button class="tab-btn" data-tab="about">О нас</button>
       <button class="tab-btn" data-tab="reviews">Отзывы</button>
     </nav>
-    <button id="theme-toggle" class="theme-btn" title="Переключить тему">🌙</button>
+    <div>
+      <button id="evening-toggle" class="theme-btn" title="Тихий вечер">🕯️</button>
+      <button id="theme-toggle" class="theme-btn" title="Переключить тему">🌙</button>
+    </div>
   </header>
 
   <main class="container">
@@ -280,6 +363,7 @@ body.dark .ritual-note { color: #8fb36f; }
         <button class="arrow" id="crystals-next">›</button>
       </div>
       <div class="slider-dots" id="crystals-dots"></div>
+      <p class="shelf-note" id="shelf-note"></p>
     </section>
 
     <!-- ИИ-АССИСТЕНТ -->
@@ -295,11 +379,27 @@ body.dark .ritual-note { color: #8fb36f; }
         <div id="answer-area"></div>
       </div>
       <div class="ritual-box">
-        <h3>🌿 Ритуал дня</h3>
+        <h3>🌿 Ритуал дня <span class="streak" id="streak"></span></h3>
         <div class="ritual-bar"><div class="ritual-fill" id="ritual-fill"></div></div>
         <div class="ritual-steps" id="ritual-steps"></div>
+        <div class="garden" id="garden"></div>
         <p class="ritual-note" id="ritual-note"></p>
       </div>
+    </section>
+
+    <!-- ИЗБРАННОЕ -->
+    <section id="favs" class="tab">
+      <h2 class="section-title">Избранное</h2>
+      <p class="section-sub">Ваша личная коллекция чайных ритуалов.</p>
+      <div id="favs-list"></div>
+    </section>
+
+    <!-- ДНЕВНИК -->
+    <section id="diary" class="tab">
+      <h2 class="section-title">Дневник настроения</h2>
+      <p class="section-sub">Приватные заметки: как вы себя чувствовали, когда обращались к ассистенту. Хранится только в вашем браузере.</p>
+      <div class="diary-stats" id="diary-stats"></div>
+      <div id="diary-list"></div>
     </section>
 
     <!-- ИСТОРИЯ -->
@@ -358,7 +458,15 @@ const STONES = {
   labradorite:{ name: 'Лабрадорит', element: 'Вода / Огонь', prop: 'Пробуждает интуицию и воображение, подсвечивает неочевидные идеи.',
     ritual: 'Положите лабрадорит рядом с тетрадкой или холстом, пока творите.' },
   rhodonite: { name: 'Родонит', element: 'Земля / Огонь', prop: 'Открывает сердце, дарит смелость быть собой среди людей.',
-    ritual: 'Носите родонит ближе к сердцу — в нагрудном кармане или на цепочке.' }
+    ritual: 'Носите родонит ближе к сердцу — в нагрудном кармане или на цепочке.' },
+  rosequartz:{ name: 'Розовый кварц', element: 'Вода / Земля', prop: 'Камень нежности: смягчает сердце, учит заботе о себе и других.',
+    ritual: 'Положите розовый кварц рядом с чашкой, пока пьёте чай, — для тёплого настроя.' },
+  crystal:   { name: 'Горный хрусталь', element: 'Воздух', prop: 'Проясняет мысли, усиливает намерение, дарит ощущение чистоты.',
+    ritual: 'Держите горный хрусталь на рабочем столе — для ясной головы.' },
+  jade:      { name: 'Нефрит', element: 'Земля', prop: 'Камень равновесия и устойчивости, успокаивает суету.',
+    ritual: 'Катайте нефрит в ладонях во время медленного дыхания.' },
+  turquoise: { name: 'Бирюза', element: 'Небо', prop: 'Камень удачи и спокойной ясности, охраняет в дороге.',
+    ritual: 'Положите бирюзу под подушку или в карман перед важным разговором.' }
 };
 
 const PRACTICES = {
@@ -527,7 +635,7 @@ const GENERAL_RULES = [
 ];
 const SAFETY_PHRASE = 'Я заметил, что ваш запрос касается состояния здоровья или чувствительного периода (беременность, детский возраст, хронические болезни). В предоставленных документах нет информации для таких случаев. Пожалуйста, обратитесь к врачу-фитотерапевту! Я могу предложить только общий чай для настроения без лечебных целей.';
 
-/* ================= ФОН И ВКЛАДКИ ================= */
+/* ================= ФОН: ЛИСТЬЯ И ОГОНЬКИ ================= */
 (function makeLeaves() {
   const box = document.getElementById('leaves');
   for (let i = 0; i < 14; i++) {
@@ -542,17 +650,34 @@ const SAFETY_PHRASE = 'Я заметил, что ваш запрос касае�
     box.appendChild(s);
   }
 })();
+(function makeEmbers() {
+  const box = document.getElementById('embers');
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement('span');
+    s.className = 'ember';
+    const size = 4 + Math.random() * 5;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (8 + Math.random() * 10) + 's';
+    s.style.animationDelay = (-Math.random() * 16) + 's';
+    box.appendChild(s);
+  }
+})();
 
+/* ================= ВКЛАДКИ ================= */
 function showTab(id) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.id === id));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  if (id === 'favs') renderFavs();
+  if (id === 'diary') renderDiary();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
 document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.goto)));
 document.getElementById('logo').addEventListener('click', () => showTab('home'));
 
-/* ================= ТЁМАЯ ТЕМА ================= */
+/* ================= ТЕМЫ: ТЁМНАЯ И ТИХИЙ ВЕЧЕР ================= */
 const themeBtn = document.getElementById('theme-toggle');
 function applyTheme(t) {
   document.body.classList.toggle('dark', t === 'dark');
@@ -565,7 +690,19 @@ themeBtn.addEventListener('click', () => {
   applyTheme(t);
 });
 
-/* ================= ЗВУК КОЛОКОЛЬЧИКА ================= */
+const eveBtn = document.getElementById('evening-toggle');
+function applyEvening(on) {
+  document.body.classList.toggle('evening', on);
+  eveBtn.classList.toggle('active', on);
+}
+applyEvening(localStorage.getItem('herbalai_evening') === '1');
+eveBtn.addEventListener('click', () => {
+  const on = !document.body.classList.contains('evening');
+  localStorage.setItem('herbalai_evening', on ? '1' : '0');
+  applyEvening(on);
+});
+
+/* ================= ЗВУК И ГОЛОС ================= */
 let audioCtx = null;
 function playChime() {
   try {
@@ -585,6 +722,15 @@ function playChime() {
       o.start(t); o.stop(t + 1.7);
     });
   } catch (e) {}
+}
+function speak(text) {
+  if (!('speechSynthesis' in window)) { alert('Ваш браузер не поддерживает озвучку.'); return; }
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ru-RU'; u.rate = 0.9; u.pitch = 1.05;
+  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('ru'));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
 }
 
 /* ================= ТРАВЫ (14) И КРИСТАЛЛЫ (13) ================= */
@@ -633,40 +779,41 @@ const HERBS = [
     benefits: ['Солнечный вид и мягкий вкус', 'Традиционно используется для спокойствия', 'Красиво сочетается с ромашкой'] }
 ];
 const CRYSTALS = [
-  { name: 'Аметист', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/037b21c4a-1487-4c2f-b8cd-9bd83c2ad3952141.png',
+  { key: 'amethyst', name: 'Аметист', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/037b21c4a-1487-4c2f-b8cd-9bd83c2ad3952141.png',
     desc: 'Фиолетовая разновидность кварца. Камень спокойствия и ясности мыслей, частый гость уголков отдыха и медитации.' },
-  { name: 'Розовый кварц', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/437b21c4a-1487-4c2f-b8cd-9bd83c2ad3955171.png',
+  { key: 'rosequartz', name: 'Розовый кварц', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/437b21c4a-1487-4c2f-b8cd-9bd83c2ad3955171.png',
     desc: 'Нежно-розовый «камень нежности». Символизирует любовь к себе и окружающим, тепло и внутреннюю мягкость.' },
-  { name: 'Горный хрусталь', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/537b21c4a-1487-4c2f-b8cd-9bd83c2ad3954375.png',
+  { key: 'crystal', name: 'Горный хрусталь', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/537b21c4a-1487-4c2f-b8cd-9bd83c2ad3954375.png',
     desc: 'Прозрачный, чистый кварц — символ ясности и «свежести» мыслей. Ценят за лёгкость, блеск и ощущение чистоты.' },
-  { name: 'Цитрин', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/337b21c4a-1487-4c2f-b8cd-9bd83c2ad3955833.png',
+  { key: 'citrine', name: 'Цитрин', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/337b21c4a-1487-4c2f-b8cd-9bd83c2ad3955833.png',
     desc: 'Солнечный камень тёплого золотистого оттенка. Ассоциируется с хорошим настроением, бодростью и изобилием.' },
-  { name: 'Нефрит', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/537b21c4a-1487-4c2f-b8cd-9bd83c2ad3958469.png',
+  { key: 'jade', name: 'Нефрит', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/537b21c4a-1487-4c2f-b8cd-9bd83c2ad3958469.png',
     desc: 'Зелёный камень с мягким шелковистым блеском. Символизирует равновесие, спокойствие и устойчивость.' },
-  { name: 'Лунный камень', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/237b21c4a-1487-4c2f-b8cd-9bd83c2ad3958038.png',
+  { key: 'moonstone', name: 'Лунный камень', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/237b21c4a-1487-4c2f-b8cd-9bd83c2ad3958038.png',
     desc: 'Камень с нежным перламутровым сиянием. Ассоциируется с интуицией, мягкостью и тихими сновидениями.' },
-  { name: 'Сердолик', img: 'serdolik.jpg',
+  { key: 'carnelian', name: 'Сердолик', img: 'serdolik.jpg',
     desc: 'Тёплый оранжево-красный камень, напоминающий закатное солнце. Ассоциируется с энергией и радостью движения.' },
-  { name: 'Янтарь', img: 'yantar.jpg',
+  { key: 'amber', name: 'Янтарь', img: 'yantar.jpg',
     desc: 'Застывшая смола с каплями древнего солнца внутри. Ценят за тепло, мягкий блеск и ощущение света.' },
-  { name: 'Бирюза', img: 'biryuza.jpg',
+  { key: 'turquoise', name: 'Бирюза', img: 'biryuza.jpg',
     desc: 'Камень цвета ясного неба, известный с древности. Символизирует удачу, защиту и спокойную ясность.' },
-  { name: 'Обсидиан', img: 'obsidian.jpg',
+  { key: 'obsidian', name: 'Обсидиан', img: 'obsidian.jpg',
     desc: 'Глубокий чёрный вулканический камень. Символизирует защиту, заземление и внутреннюю силу.' },
-  { name: 'Авантюрин', img: 'aventyurin.jpg',
+  { key: 'aventurine', name: 'Авантюрин', img: 'aventyurin.jpg',
     desc: 'Зелёный камень с мерцающими искорками. Считается камнем удачи, лёгкости и хорошего настроения.' },
-  { name: 'Лабрадорит', img: 'labradorit.jpg',
+  { key: 'labradorite', name: 'Лабрадорит', img: 'labradorit.jpg',
     desc: 'Камень с радужными переливами синего и золотого. Ассоциируется с вдохновением и пробуждением интуиции.' },
-  { name: 'Родонит', img: 'rodonit.jpg',
+  { key: 'rhodonite', name: 'Родонит', img: 'rodonit.jpg',
     desc: 'Нежно-розовый камень с тёмными прожилками. Символ душевного равновесия, доброты и открытого сердца.' }
 ];
 
-/* ================= КАРУСЕЛИ + АНИМАЦИЯ КАРТОЧЕК ================= */
+/* ================= КАРУСЕЛИ + СВАЙПЫ + АНИМАЦИЯ ================= */
 function buildSlider(trackId, dotsId, prevId, nextId, items, renderCard) {
   const per = 3;
   const pages = Math.ceil(items.length / per);
   let page = 0;
   const track = document.getElementById(trackId);
+  const win = track.parentElement;
   const dotsBox = document.getElementById(dotsId);
   let html = '';
   for (let p = 0; p < pages; p++) {
@@ -692,6 +839,14 @@ function buildSlider(trackId, dotsId, prevId, nextId, items, renderCard) {
   }
   document.getElementById(prevId).addEventListener('click', () => go(page - 1));
   document.getElementById(nextId).addEventListener('click', () => go(page + 1));
+  let touchX = null;
+  win.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  win.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) { dx < 0 ? go(page + 1) : go(page - 1); }
+    touchX = null;
+  }, { passive: true });
   animateSlide(0);
 }
 
@@ -712,8 +867,33 @@ buildSlider('crystals-track', 'crystals-dots', 'crystals-prev', 'crystals-next',
     <div class="card-body">
       <h3>${c.name}</h3>
       <p>${c.desc}</p>
+      <button class="shelf-btn" data-key="${c.key}">➕ На полку</button>
     </div>
   </article>`);
+
+/* ================= МОЯ ПОЛКА (коллекция кристаллов) ================= */
+function loadShelf() { try { return JSON.parse(localStorage.getItem('herbalai_shelf')) || []; } catch (e) { return []; } }
+function saveShelf(s) { localStorage.setItem('herbalai_shelf', JSON.stringify(s)); }
+function updateShelfUI() {
+  const shelf = loadShelf();
+  document.querySelectorAll('#crystals-track .shelf-btn').forEach(b => {
+    const on = shelf.includes(b.dataset.key);
+    b.textContent = on ? '✓ На полке' : '➕ На полку';
+    b.classList.toggle('on', on);
+  });
+  document.getElementById('shelf-note').innerHTML = shelf.length
+    ? '💎 <b>Ваша полка:</b> ' + shelf.map(k => STONES[k] ? STONES[k].name : k).join(', ') + '. Ассистент будет подбирать камни из вашей коллекции.'
+    : 'Отмечайте кристаллы, которые есть у вас дома, — и ассистент будет советовать камни из вашей личной коллекции.';
+}
+document.querySelectorAll('#crystals-track .shelf-btn').forEach(b => b.addEventListener('click', () => {
+  const shelf = loadShelf();
+  const k = b.dataset.key;
+  const i = shelf.indexOf(k);
+  i >= 0 ? shelf.splice(i, 1) : shelf.push(k);
+  saveShelf(shelf);
+  updateShelfUI();
+}));
+updateShelfUI();
 
 /* ================= ОТЗЫВЫ ================= */
 const PRESET_REVIEWS = [
@@ -752,6 +932,17 @@ const variantCounters = {};
 function escapeHtml(s) {
   return s.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 }
+function copyText(t, btn) {
+  const done = () => { const old = btn.textContent; btn.textContent = 'Скопировано ✓'; setTimeout(() => btn.textContent = old, 1600); };
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); done();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(fallback);
+  else fallback();
+}
 
 const btnBox = document.getElementById('state-buttons');
 btnBox.innerHTML = STATES.map(s => '<button class="state-btn" data-id="' + s.id + '">' + s.label + '</button>').join('');
@@ -781,6 +972,63 @@ function findHerb(text) {
   return null;
 }
 
+/* ---------- Избранное ---------- */
+function loadFavs() { try { return JSON.parse(localStorage.getItem('herbalai_favs')) || []; } catch (e) { return []; } }
+function saveFavs(f) { localStorage.setItem('herbalai_favs', JSON.stringify(f)); }
+function renderFavs() {
+  const f = loadFavs();
+  const box = document.getElementById('favs-list');
+  if (!f.length) {
+    box.innerHTML = '<p class="history-empty">В избранном пока пусто. Нажмите 🤍 в ответе ассистента, чтобы сохранить ритуал.</p>';
+    return;
+  }
+  box.innerHTML = f.map((r, i) => `
+    <div class="fav-card">
+      <button class="fav-del" data-i="${i}" title="Удалить">✖</button>
+      <div class="fav-state">${escapeHtml(r.s)} · сохранено ${r.d}</div>
+      <p class="poem">${r.poem}</p>
+      <p><b>Заваривание:</b> ${r.brew}</p>
+      <p>💎 ${r.stone}</p>
+      <p class="affirmation">🌿 ${r.aff}</p>
+    </div>`).join('');
+  box.querySelectorAll('.fav-del').forEach(b => b.addEventListener('click', () => {
+    const arr = loadFavs();
+    arr.splice(+b.dataset.i, 1);
+    saveFavs(arr);
+    renderFavs();
+  }));
+}
+
+/* ---------- Дневник настроения ---------- */
+const MOODS = ['😞', '', '🙂', '😌'];
+function loadDiary() { try { return JSON.parse(localStorage.getItem('herbalai_diary')) || []; } catch (e) { return []; } }
+function saveDiaryEntry(stateLabel, m) {
+  const d = loadDiary();
+  d.unshift({
+    t: new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+    s: stateLabel, m
+  });
+  localStorage.setItem('herbalai_diary', JSON.stringify(d.slice(0, 60)));
+}
+function renderDiary() {
+  const d = loadDiary();
+  const stats = document.getElementById('diary-stats');
+  const list = document.getElementById('diary-list');
+  if (!d.length) {
+    stats.textContent = '';
+    list.innerHTML = '<p class="history-empty">Дневник пока пуст. Отметьте настроение в ответе ассистента — и здесь появятся ваши заметки.</p>';
+    return;
+  }
+  const counts = MOODS.map(m => d.filter(x => x.m === m).length);
+  stats.textContent = 'Ваша палитра настроений: ' + MOODS.map((m, i) => m + ' ' + counts[i]).join(' · ');
+  list.innerHTML = d.slice(0, 14).map(x => `
+    <div class="diary-item">
+      <span>${MOODS[x.m] || '🙂'} · ${escapeHtml(x.s)}</span>
+      <span class="d-time">${x.t}</span>
+    </div>`).join('');
+}
+
+/* ---------- Главный обработчик ---------- */
 function handleQuery(text, forcedState) {
   if (!text.trim()) return;
   answerArea.innerHTML = '';
@@ -836,20 +1084,41 @@ function handleQuery(text, forcedState) {
   const idx = (prevIdx + 1) % n;
   variantCounters[st.id] = idx;
   const v = cond.variants[idx];
-  const stone = STONES[cond.stone];
+
+  /* Камень: учитываем личную полку */
+  let stoneKey = cond.stone;
+  let shelfNote = '';
+  const shelf = loadShelf();
+  if (shelf.length) {
+    if (shelf.includes(stoneKey)) shelfNote = ' Этот камень уже есть на вашей полке 💎';
+    else { stoneKey = shelf[idx % shelf.length]; shelfNote = ' Камень из вашей личной полки 💎'; }
+  }
+  const stone = STONES[stoneKey];
   const pr = PRACTICES[cond.practice];
   const affs = cond.affs || [];
   const aff = affs.length ? affs[idx % affs.length] : { t: 'Я спокоен(на) и живу в своём ритме.', h: 'Произносить в удобном темпе.' };
+
+  const brewLine = v.herbs + '. Вода ' + v.temp + ', настаивать ' + v.time + '. Вкус — ' + v.taste + '. ' + v.note;
+  const stoneLine = stone.name + ' (стихия: ' + stone.element + ') — ' + stone.prop + ' Как использовать: ' + stone.ritual;
+  const affLine = '«' + aff.t + '» ' + aff.h;
 
   answerArea.innerHTML = `
     <div class="answer-card">
       <div class="ans-query">Ваш запрос: «${escapeHtml(text)}» · Состояние: <b>${st.label}</b></div>
       <div class="ans-block"><h4>Ваш чай</h4><p class="poem">${v.poem}</p></div>
-      <div class="ans-block"><h4>Совет по завариванию</h4><p>Сбор: ${v.herbs}. Вода ${v.temp}, настаивать ${v.time}. Вкус — ${v.taste}. ${v.note}</p></div>
-      <div class="ans-block"><h4>Камень-талисман</h4><p>${stone.name} (стихия: ${stone.element}) — ${stone.prop}</p><p><b>Как использовать:</b> ${stone.ritual}</p></div>
+      <div class="ans-block"><h4>Совет по завариванию</h4><p>Сбор: ${brewLine}</p></div>
+      <div class="ans-block"><h4>Камень-талисман</h4><p>${stoneLine}${shelfNote}</p></div>
       <div class="ans-block"><h4>Аффирмация</h4><p class="affirmation">«${aff.t}»</p><p>${aff.h}</p></div>
       <button class="practice-btn">Добавить дыхательную практику</button>
       <div class="practice-box hidden"><h4>${pr.name}</h4><p>${pr.tech}</p><p><b>Длительность:</b> ${pr.dur}</p><p><b>Эффект:</b> ${pr.effect}</p></div>
+      <div class="ans-actions">
+        <button class="mini-btn copy-btn">📋 Скопировать рецепт</button>
+        <button class="mini-btn fav-btn">🤍 В избранное</button>
+        <button class="mini-btn listen-btn">🎧 Прослушать аффирмацию</button>
+      </div>
+      <div class="mood-row"><span>Как вы себя чувствуете сейчас?</span>
+        ${MOODS.map((m, i) => '<button class="mood-btn" data-m="' + i + '">' + m + '</button>').join('')}
+      </div>
       <div class="ans-note">Не является медицинской рекомендацией.</div>
     </div>`;
 
@@ -860,6 +1129,30 @@ function handleQuery(text, forcedState) {
     pbtn.textContent = pbox.classList.contains('hidden') ? 'Добавить дыхательную практику' : 'Скрыть практику';
   };
 
+  const recipeText = 'HerbalAI · ' + st.label + '\n\n🍵 ' + v.poem + '\n\nКак заваривать: ' + brewLine + '\n\n💎 ' + stoneLine + '\n\n🌿 Аффирмация: ' + affLine;
+  answerArea.querySelector('.copy-btn').onclick = e => copyText(recipeText, e.currentTarget);
+
+  const favKey = st.id + '-' + idx;
+  const favBtn = answerArea.querySelector('.fav-btn');
+  const setFavLabel = () => { favBtn.textContent = loadFavs().some(f => f.k === favKey) ? '❤️ В избранном' : '🤍 В избранное'; };
+  setFavLabel();
+  favBtn.onclick = () => {
+    const f = loadFavs();
+    const i = f.findIndex(x => x.k === favKey);
+    if (i >= 0) f.splice(i, 1);
+    else f.unshift({ k: favKey, s: st.label, poem: v.poem, brew: brewLine, stone: stoneLine, aff: affLine, d: new Date().toLocaleDateString('ru-RU') });
+    saveFavs(f);
+    setFavLabel();
+  };
+
+  answerArea.querySelector('.listen-btn').onclick = () => speak(aff.t);
+
+  const moodRow = answerArea.querySelector('.mood-row');
+  moodRow.querySelectorAll('.mood-btn').forEach(b => b.addEventListener('click', () => {
+    saveDiaryEntry(st.label, +b.dataset.m);
+    moodRow.innerHTML = '<span>Настроение сохранено 🌿 Спасибо, что вы здесь.</span>';
+  }));
+
   playChime();
   saveHistory(text, st.label);
   renderHistory();
@@ -868,7 +1161,7 @@ function handleQuery(text, forcedState) {
 document.getElementById('send-btn').addEventListener('click', () => { handleQuery(chatInput.value); chatInput.value = ''; });
 chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') { handleQuery(chatInput.value); chatInput.value = ''; } });
 
-/* ================= РИТУАЛ ДНЯ ================= */
+/* ================= РИТУАЛ ДНЯ + СТРИК + САД ================= */
 const RITUAL_STEPS = ['Чай', 'Камень', 'Аффирмация', 'Дыхание'];
 function ritualKey() { return 'herbalai_ritual_' + new Date().toDateString(); }
 function loadRitual() {
@@ -876,6 +1169,15 @@ function loadRitual() {
     const r = JSON.parse(localStorage.getItem(ritualKey()));
     return Array.isArray(r) && r.length === 4 ? r : [false, false, false, false];
   } catch (e) { return [false, false, false, false]; }
+}
+function loadRitualDays() { try { return JSON.parse(localStorage.getItem('herbalai_ritual_days')) || []; } catch (e) { return []; } }
+function getStreak() {
+  const set = new Set(loadRitualDays());
+  const d = new Date();
+  if (!set.has(d.toDateString())) d.setDate(d.getDate() - 1);
+  let streak = 0;
+  while (set.has(d.toDateString())) { streak++; d.setDate(d.getDate() - 1); }
+  return streak;
 }
 function renderRitual() {
   const st = loadRitual();
@@ -893,6 +1195,28 @@ function renderRitual() {
   }));
   const done = st.filter(Boolean).length;
   document.getElementById('ritual-fill').style.width = (done / RITUAL_STEPS.length * 100) + '%';
+
+  if (done === RITUAL_STEPS.length) {
+    const days = loadRitualDays();
+    const today = new Date().toDateString();
+    if (!days.includes(today)) {
+      days.push(today);
+      localStorage.setItem('herbalai_ritual_days', JSON.stringify(days.slice(-120)));
+    }
+  }
+  const streak = getStreak();
+  document.getElementById('streak').textContent = streak > 0 ? '🔥 ' + streak + ' дн.' : '';
+
+  /* Сад спокойствия */
+  const stepEmoji = ['🌸', '💎', '🦋', '🍃'];
+  const flowers = ['🌼', '🌷', ''];
+  const days = loadRitualDays();
+  let g = '';
+  for (let i = 0; i < 4; i++) if (st[i]) g += '<span style="animation-delay:' + (i * 0.12) + 's">' + stepEmoji[i] + '</span>';
+  const extra = Math.min(days.length, 9);
+  for (let i = 0; i < extra; i++) g += '<span style="animation-delay:' + (0.5 + i * 0.08) + 's; font-size:1.1rem;">' + flowers[i % 3] + '</span>';
+  document.getElementById('garden').innerHTML = g || '<span class="g-hint">Здесь растёт ваш сад спокойствия 🌱</span>';
+
   document.getElementById('ritual-note').textContent =
     done === RITUAL_STEPS.length ? 'Ритуал дня завершён — вы чудесны! 🌿' :
     (done ? 'Продолжайте — осталось шагов: ' + (RITUAL_STEPS.length - done) : 'Сегодняшний ритуал ждёт вас — начните с чашки чая.');
@@ -930,6 +1254,8 @@ document.getElementById('clear-history').addEventListener('click', () => {
 renderReviews();
 renderHistory();
 renderRitual();
+renderFavs();
+renderDiary();
 </script>
 </body>
 </html>
