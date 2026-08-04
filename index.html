@@ -14,6 +14,67 @@ function placeholder(label) {
     "<text x='50%' y='90%' font-size='22' fill='#5a7052' text-anchor='middle' font-family='sans-serif'>" + label + "</text></svg>";
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
+
+/* Авторские иллюстрации для новых карточек */
+function art(kind) {
+  var s = '';
+  if (kind === 'motherwort') {
+    s = "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'>" +
+      "<rect width='400' height='260' fill='#eef4e4'/>" +
+      "<line x1='200' y1='238' x2='200' y2='42' stroke='#6d8a54' stroke-width='5'/>" +
+      "<path d='M200 195 Q148 185 138 143 Q170 153 178 126 Q190 156 200 168 Z' fill='#7ba05b'/>" +
+      "<path d='M200 195 Q252 185 262 143 Q230 153 222 126 Q210 156 200 168 Z' fill='#8db36b'/>" +
+      "<path d='M200 130 Q158 122 150 88 Q176 96 182 74 Q192 102 200 112 Z' fill='#8db36b'/>" +
+      "<path d='M200 130 Q242 122 250 88 Q224 96 218 74 Q208 102 200 112 Z' fill='#7ba05b'/>" +
+      "<circle cx='200' cy='58' r='5' fill='#c76b98'/><circle cx='192' cy='74' r='5' fill='#d384ab'/>" +
+      "<circle cx='208' cy='74' r='5' fill='#d384ab'/><circle cx='195' cy='92' r='4' fill='#c76b98'/>" +
+      "<circle cx='205' cy='92' r='4' fill='#c76b98'/></svg>";
+  } else if (kind === 'rosehip') {
+    s = "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'>" +
+      "<rect width='400' height='260' fill='#eef4e4'/>" +
+      "<path d='M110 210 C 160 170 240 110 292 62' stroke='#7a5a3a' stroke-width='5' fill='none'/>" +
+      "<ellipse cx='150' cy='150' rx='26' ry='12' fill='#7ba05b' transform='rotate(-35 150 150)'/>" +
+      "<ellipse cx='235' cy='95' rx='26' ry='12' fill='#8db36b' transform='rotate(-35 235 95)'/>" +
+      "<ellipse cx='252' cy='128' rx='17' ry='22' fill='#d94f3d'/>" +
+      "<ellipse cx='212' cy='160' rx='17' ry='22' fill='#e06a4f'/>" +
+      "<ellipse cx='172' cy='192' rx='17' ry='22' fill='#d94f3d'/>" +
+      "<circle cx='246' cy='120' r='5' fill='#f2a08e'/><circle cx='206' cy='152' r='5' fill='#f2a08e'/><circle cx='166' cy='184' r='5' fill='#f2a08e'/>" +
+      "<line x1='252' y1='106' x2='252' y2='98' stroke='#7a5a3a' stroke-width='3'/>" +
+      "<line x1='212' y1='138' x2='212' y2='130' stroke='#7a5a3a' stroke-width='3'/>" +
+      "<line x1='172' y1='170' x2='172' y2='162' stroke='#7a5a3a' stroke-width='3'/></svg>";
+  } else if (kind === 'ginger') {
+    s = "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'>" +
+      "<rect width='400' height='260' fill='#f2efe4'/>" +
+      "<path d='M118 162 Q108 122 150 116 Q160 86 196 96 Q230 80 246 110 Q286 116 276 150 Q260 182 220 172 Q200 192 170 180 Q134 186 118 162 Z' fill='#d9b380' stroke='#b78d55' stroke-width='4'/>" +
+      "<path d='M150 130 q10 8 4 20 M200 110 q10 10 4 22 M240 128 q8 8 2 18' stroke='#b78d55' stroke-width='3' fill='none'/>" +
+      "<line x1='196' y1='96' x2='190' y2='58' stroke='#6d8a54' stroke-width='5'/>" +
+      "<ellipse cx='176' cy='52' rx='20' ry='9' fill='#7ba05b' transform='rotate(-25 176 52)'/>" +
+      "<ellipse cx='204' cy='50' rx='20' ry='9' fill='#8db36b' transform='rotate(25 204 50)'/></svg>";
+  } else if (kind === 'carnelian') {
+    s = "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'>" +
+      "<defs><radialGradient id='g' cx='35%' cy='30%'><stop offset='0%' stop-color='#f09058'/><stop offset='100%' stop-color='#b34a1f'/></radialGradient></defs>" +
+      "<rect width='400' height='260' fill='#f4ece2'/>" +
+      "<ellipse cx='200' cy='138' rx='98' ry='74' fill='url(#g)' stroke='#8a3b1f' stroke-width='3'/>" +
+      "<path d='M120 160 C 170 140 240 170 282 148' stroke='#8a3b1f' stroke-width='4' fill='none' opacity='.35'/>" +
+      "<ellipse cx='168' cy='104' rx='26' ry='14' fill='#ffffff' opacity='.45'/></svg>";
+  } else if (kind === 'amber') {
+    s = "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'>" +
+      "<defs><radialGradient id='g' cx='38%' cy='32%'><stop offset='0%' stop-color='#ffd27a'/><stop offset='100%' stop-color='#c77b1f'/></radialGradient></defs>" +
+      "<rect width='400' height='260' fill='#f6efe0'/>" +
+      "<path d='M200 40 C 260 92 272 160 200 218 C 128 160 140 92 200 40 Z' fill='url(#g)' stroke='#a05f10' stroke-width='3'/>" +
+      "<circle cx='186' cy='140' r='7' fill='#fff' opacity='.35'/><circle cx='216' cy='162' r='5' fill='#fff' opacity='.3'/><circle cx='202' cy='108' r='4' fill='#fff' opacity='.3'/>" +
+      "<ellipse cx='176' cy='98' rx='14' ry='26' fill='#ffffff' opacity='.45' transform='rotate(-18 176 98)'/></svg>";
+  } else if (kind === 'turquoise') {
+    s = "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'>" +
+      "<defs><radialGradient id='g' cx='35%' cy='30%'><stop offset='0%' stop-color='#6fcbd4'/><stop offset='100%' stop-color='#2b8a99'/></radialGradient></defs>" +
+      "<rect width='400' height='260' fill='#eef2f2'/>" +
+      "<path d='M120 140 C 115 88 170 58 215 68 C 272 78 292 130 270 170 C 245 206 160 206 135 180 C 120 165 122 155 120 140 Z' fill='url(#g)' stroke='#1f6b78' stroke-width='3'/>" +
+      "<path d='M132 150 C 170 140 192 162 232 150 C 252 144 262 150 272 144' stroke='#8a6b4a' stroke-width='3' fill='none' opacity='.8'/>" +
+      "<path d='M160 100 C 185 108 205 96 228 106' stroke='#8a6b4a' stroke-width='2.5' fill='none' opacity='.6'/>" +
+      "<ellipse cx='170' cy='96' rx='22' ry='11' fill='#ffffff' opacity='.4'/></svg>";
+  }
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+}
 </script>
 
 <style>
@@ -47,7 +108,7 @@ body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-
   background: rgba(255,255,255,.85); backdrop-filter: blur(8px);
   box-shadow: 0 2px 14px rgba(90,112,82,.12);
 }
-.logo { font-size: 1.35rem; font-weight: 700; color: #5a7052; }
+.logo { font-size: 1.35rem; font-weight: 700; color: #5a7052; cursor: pointer; }
 .nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .tab-btn { border: none; background: transparent; padding: 8px 14px; border-radius: 999px; cursor: pointer; color: #5a7052; font-size: .95rem; transition: .25s; }
 .tab-btn:hover { background: rgba(123,160,91,.15); }
@@ -118,7 +179,6 @@ body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-
 .ans-block p { line-height: 1.55; }
 .poem { font-style: italic; font-size: 1.05rem; color: #5a7052; }
 .affirmation { font-style: italic; color: #6d5f9e; }
-.ans-variant { font-size: .8rem; color: #8a9a80; margin-top: -6px; margin-bottom: 12px; }
 .ans-warning { background: #fff3f0; border: 1px solid #eccfc4; border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; line-height: 1.5; }
 .ans-contra { background: #fdf7ec; border: 1px solid #eadfb8; border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; line-height: 1.5; }
 .ans-contra ul { padding-left: 18px; margin-top: 6px; }
@@ -138,6 +198,16 @@ body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-
 /* ===== О нас / отзывы ===== */
 .about-box { background: #fff; border-radius: 20px; padding: 26px; max-width: 800px; margin: 0 auto; box-shadow: 0 8px 24px rgba(90,112,82,.12); line-height: 1.65; }
 .about-box p { margin-bottom: 12px; }
+.review-form { background: #fff; border-radius: 20px; padding: 22px; max-width: 640px; margin: 0 auto 26px; box-shadow: 0 8px 24px rgba(90,112,82,.12); display: flex; flex-direction: column; gap: 10px; }
+.review-form h3 { color: #5a7052; }
+.review-form input, .review-form textarea {
+  border: 1px solid #cfdcc2; border-radius: 12px; padding: 12px 14px;
+  font-family: inherit; font-size: .95rem; outline: none; background: #fbfdf8;
+}
+.review-form input:focus, .review-form textarea:focus { border-color: #7ba05b; }
+.review-form textarea { min-height: 90px; resize: vertical; }
+.review-form .cta-btn { align-self: flex-start; padding: 10px 22px; }
+.form-note { font-size: .78rem; color: #9aa891; }
 .review-card { background: #fff; border-radius: 20px; padding: 22px; box-shadow: 0 8px 24px rgba(90,112,82,.12); line-height: 1.55; }
 .review-card .stars { color: #e0b64f; margin-bottom: 8px; }
 .review-card span { display: block; margin-top: 10px; color: #8a9a80; font-size: .9rem; }
@@ -159,7 +229,7 @@ body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-
   <div id="leaves"></div>
 
   <header class="site-header">
-    <div class="logo">HerbalAI</div>
+    <div class="logo" id="logo" title="На главную">HerbalAI</div>
     <nav class="nav">
       <button class="tab-btn active" data-tab="home">Главная</button>
       <button class="tab-btn" data-tab="herbs">Травы</button>
@@ -181,7 +251,7 @@ body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-
         <button class="cta-btn" data-goto="assistant">Спросить ИИ-ассистента</button>
       </div>
       <div class="disclaimer">
-        <b>Важно:</b> сайт не предназначен для лечения. Все материалы носят ознакомительный характер — для успокоения, настроения и создания уютной атмосферы. При проблемах со здоровьем обращайтесь к врачу.
+        <b>Важно:</b> сайт не предназначен для лечения. Все материалы носят ознакомительный характер — для успокоения, настроения и создания уютной атмосферы. Если есть вопросы о здоровье — пожалуйста, обсудите их с врачом, мы заботимся о вас.
       </div>
     </section>
 
@@ -236,19 +306,21 @@ body { font-family: 'Segoe UI', 'Trebuchet MS', sans-serif; color: #3d4a35; min-
       <h2 class="section-title">О нас</h2>
       <div class="about-box">
         <p>HerbalAI — уютный проект о травах и кристаллах. Мы верим, что минутка спокойствия важна каждому: чашка тёплого травяного чая, красивый камень и добрая аффирмация способны сделать день мягче.</p>
-        <p><b>Мы не лечим.</b> Всё на сайте — для успокоения, настроения и атмосферы. Беременным, принимающим лекарства и людям с хроническими заболеваниями советуем консультироваться с врачом перед тем, как пробовать травы.</p>
+        <p><b>Мы не лечим.</b> Всё на сайте — для успокоения, настроения и атмосферы. Беременным, принимающим лекарства и людям с хроническими заболеваниями советуем посоветоваться с врачом перед тем, как пробовать травы, — берегите себя.</p>
       </div>
     </section>
 
     <!-- ОТЗЫВЫ -->
     <section id="reviews" class="tab">
       <h2 class="section-title">Отзывы</h2>
-      <div class="cards-grid">
-        <div class="review-card"><div class="stars">★★★★★</div><p>«Часто запрашиваю вечерние рецепты у ассистента — чай из ромашки с лавандой чудесный, а аффирмации реально поднимают настроение.»</p><span>— Алёна, 27</span></div>
-        <div class="review-card"><div class="stars">★★★★★</div><p>«Обожаю вкладку про кристаллы! Выбрала себе аметист. Сайт очень уютный, как маленькое зелёное святилище.»</p><span>— Мария, 34</span></div>
-        <div class="review-card"><div class="stars">★★★★★</div><p>«Удобный ассистент: нажимаю „Стресс" — получаю готовый рецепт и дыхательную практику. Просто и приятно.»</p><span>— Дмитрий, 41</span></div>
-        <div class="review-card"><div class="stars">★★★★★</div><p>«Красивый дизайн, плавающие листики на фоне завораживают. Захожу за новыми рецептами снова и снова!»</p><span>— Ольга, 22</span></div>
+      <div class="review-form">
+        <h3>Оставить отзыв</h3>
+        <input type="text" id="review-name" placeholder="Ваше имя" maxlength="40">
+        <textarea id="review-text" placeholder="Поделитесь впечатлением о сайте…" maxlength="600"></textarea>
+        <button id="review-submit" class="cta-btn">Отправить отзыв</button>
+        <p class="form-note">Отзыв появится в списке ниже и сохранится в этом браузере.</p>
       </div>
+      <div class="cards-grid" id="reviews-grid"></div>
     </section>
 
   </main>
@@ -283,10 +355,9 @@ const PRACTICES = {
   fatigue:  { name: '«Качели» (капалабхати)', tech: 'Сделайте энергичный выдох ртом (резко, толчком), вдох — самопроизвольный, расслабленный. Серия из 20 толчков, затем спокойное дыхание. Повторите 3 серии.', dur: '2 минуты.', effect: 'Взбадривает, насыщает мозг кислородом.' },
   insomnia: { name: '«Океан» (уджайи)', tech: 'Дышите через слегка суженную гортань (чуть напрягите связки, чтобы выдох звучал как шум прибоя). Вдох и выдох равны по длительности (например, по 5 счётов). Слушайте свой звук.', dur: '2 минуты.', effect: 'Убаюкивает, отключает внутренний диалог.' },
   yoga:     { name: '«Тягучее дыхание» (для асан)', tech: 'На вдохе — тянитесь вверх (позвоночник удлиняется), на выдохе — мягко скручивайтесь или наклоняйтесь. Синхронизируйте движение с дыханием.', dur: '2 минуты (в течение 2–3 асан).', effect: 'Улучшает эластичность мышц и внимание к телу.' },
-  blues:    { name: '«Дыхание с улыбкой»', tech: 'Сделайте вдох. На выдохе мягко растяните губы в лёгкой улыбке и направьте тепло этой улыбки в область солнечного сплетения. Представьте, что с каждым выдохом уходит серость.', dur: '2 минуты.', effect: 'Поднимает настроение (за счёт выработки дофамина).' }
+  blues:    { name: '«Дыхание с улыбкой»', tech: 'Сделайте вдох. На выдохе мягко растяните губы в лёгкой улыбке и направьте тепло этой улыбки в область солнечного сплетения. Представьте, что с каждым выдохом уходит серость.', dur: '2 минуты.', effect: 'Поднимает настроение на биохимическом уровне (за счёт выработки дофамина).' }
 };
 
-/* Сборы: по 2 варианта чая на каждое состояние */
 const CONDITIONS = {
   stress: { stone: 'amethyst', practice: 'stress', variants: [
     { herbs: 'Мелисса (2 части), пустырник (1 часть)', temp: '80°C', time: '7 минут', taste: 'мягкий, успокаивающий',
@@ -325,7 +396,6 @@ const CONDITIONS = {
       poem: 'Горсть шиповника для кисло-сладкой радости и 1 чайная ложка мелиссы для тёплого луча. Этот чай обнимает, как старый друг, и согревает изнутри.' } ] }
 };
 
-/* 10 состояний */
 const STATES = [
   { id: 'insomnia', label: 'Бессонница', cond: 'insomnia', keywords: ['бессон','уснуть','спать','сон','ночью','просыпа','проснул'] },
   { id: 'stress',   label: 'Стресс',     cond: 'stress',   keywords: ['стресс','напряж','нервнич','пережива','беспоко','давлен'] },
@@ -339,7 +409,6 @@ const STATES = [
   { id: 'relax',    label: 'Расслабление', cond: 'insomnia', keywords: ['расслаб','отдых','пауза','спокой','передохн','медитац'] }
 ];
 
-/* Противопоказания — строго из файла */
 const CONTRA = {
   melissa: { name: 'Мелисса', list: ['Гипотония — может усилить сонливость и снизить давление.', 'Беременность и кормление грудью — только после консультации с врачом.', 'Индивидуальная непереносимость (аллергия на растения семейства Яснотковые).', 'Не рекомендуется перед управлением транспортом — снижает концентрацию внимания.'], note: 'При приёме более 3 недель — перерыв 7 дней.' },
   motherwort: { name: 'Пустырник', list: ['Беременность (все сроки) — категорически запрещён.', 'Артериальная гипотензия.', 'Брадикардия — может вызвать головокружение и обморок.', 'Обострение гастрита и язвенной болезни желудка.'], note: 'Не сочетать с алкоголем и седативными препаратами без контроля врача.' },
@@ -385,6 +454,7 @@ function showTab(id) {
 }
 document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
 document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.goto)));
+document.getElementById('logo').addEventListener('click', () => showTab('home'));
 
 /* ================= ТРАВЫ (9) И КРИСТАЛЛЫ (9) ================= */
 const HERBS = [
@@ -406,13 +476,13 @@ const HERBS = [
   { name: 'Чабрец (тимьян)', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/437b21c4a-1487-4c2f-b8cd-9bd83c2ad3952746.png',
     desc: 'Пряная трава с тёплым, душистым ароматом. Чай с чабрецом согревает и создаёт ощущение домашнего уюта.',
     benefits: ['Дарит ощущение тепла и уюта', 'Пряный аромат поднимает настроение', 'Хорош с мёдом и лимоном'] },
-  { name: 'Пустырник', img: placeholder('Пустырник'),
+  { name: 'Пустырник', img: art('motherwort'),
     desc: 'Трава с тихим, спокойным характером. Её традиционно добавляют в вечерние сборы для умиротворения.',
     benefits: ['Традиционно используется в сборах для тихого вечера', 'Помогает замедлиться и отпустить суету', 'Сочетается с мелиссой и ромашкой'] },
-  { name: 'Шиповник', img: placeholder('Шиповник'),
+  { name: 'Шиповник', img: art('rosehip'),
     desc: 'Яркие ягоды с кисло-сладким вкусом и солнечным настроением. Чай из шиповника любят за освежающую ноту и уют.',
     benefits: ['Дарит кисло-сладкий вкус и аромат', 'Хорош для бодрящих напитков', 'Сочетается с мятой и мелиссой'] },
-  { name: 'Имбирь', img: placeholder('Имбирь'),
+  { name: 'Имбирь', img: art('ginger'),
     desc: 'Согревающий корень с острым, пряным характером. Щепотка имбиря добавляет сборам огонь и тепло.',
     benefits: ['Согревает и дарит ощущение бодрости', 'Добавляет пряную ноту сборам', 'Хорош с шиповником и мятой'] }
 ];
@@ -429,15 +499,15 @@ const CRYSTALS = [
     desc: 'Зелёный камень с мягким шелковистым блеском. Символизирует равновесие, спокойствие и устойчивость.' },
   { name: 'Лунный камень', img: 'https://image.qwenlm.ai/public_source/44af10f4-2334-49c4-8ab4-0c36da1fb752/237b21c4a-1487-4c2f-b8cd-9bd83c2ad3958038.png',
     desc: 'Камень с нежным перламутровым сиянием. Ассоциируется с интуицией, мягкостью и тихими сновидениями.' },
-  { name: 'Сердолик', img: placeholder('Сердолик'),
+  { name: 'Сердолик', img: art('carnelian'),
     desc: 'Тёплый оранжево-красный камень, напоминающий закатное солнце. Ассоциируется с энергией и радостью движения.' },
-  { name: 'Янтарь', img: placeholder('Янтарь'),
+  { name: 'Янтарь', img: art('amber'),
     desc: 'Застывшая смола с каплями древнего солнца внутри. Ценят за тепло, мягкий блеск и ощущение света.' },
-  { name: 'Бирюза', img: placeholder('Бирюза'),
+  { name: 'Бирюза', img: art('turquoise'),
     desc: 'Камень цвета ясного неба, известный с древности. Символизирует удачу, защиту и спокойную ясность.' }
 ];
 
-/* ================= КАРУСЕЛИ ПО 3 БЛОКА ================= */
+/* ================= КАРУСЕЛИ ================= */
 function buildSlider(trackId, dotsId, prevId, nextId, items, renderCard) {
   const per = 3;
   const pages = Math.ceil(items.length / per);
@@ -478,6 +548,35 @@ buildSlider('crystals-track', 'crystals-dots', 'crystals-prev', 'crystals-next',
       <p>${c.desc}</p>
     </div>
   </article>`);
+
+/* ================= ОТЗЫВЫ ================= */
+const PRESET_REVIEWS = [
+  { n: 'Алёна, 27', t: 'Часто запрашиваю вечерние рецепты у ассистента — чай из ромашки с лавандой чудесный, а аффирмации реально поднимают настроение.' },
+  { n: 'Мария, 34', t: 'Обожаю вкладку про кристаллы! Выбрала себе аметист. Сайт очень уютный, как маленькое зелёное святилище.' },
+  { n: 'Дмитрий, 41', t: 'Удобный ассистент: нажимаю «Стресс» — получаю готовый рецепт и дыхательную практику. Просто и приятно.' },
+  { n: 'Ольга, 22', t: 'Красивый дизайн, плавающие листики на фоне завораживают. Захожу за новыми рецептами снова и снова!' }
+];
+function renderReviews() {
+  const saved = JSON.parse(localStorage.getItem('herbalai_reviews') || '[]');
+  const all = saved.map(r => ({ n: r.n, t: r.t, d: r.d, own: true })).concat(PRESET_REVIEWS);
+  document.getElementById('reviews-grid').innerHTML = all.map(r => `
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>«${escapeHtml(r.t)}»</p>
+      <span>— ${escapeHtml(r.n)}${r.d ? ' · ' + r.d : ''}${r.own ? ' · отзыв посетителя сайта' : ''}</span>
+    </div>`).join('');
+}
+document.getElementById('review-submit').addEventListener('click', () => {
+  const name = document.getElementById('review-name').value.trim() || 'Гость';
+  const text = document.getElementById('review-text').value.trim();
+  if (!text) { alert('Пожалуйста, напишите текст отзыва.'); return; }
+  const saved = JSON.parse(localStorage.getItem('herbalai_reviews') || '[]');
+  saved.unshift({ n: name, t: text, d: new Date().toLocaleDateString('ru-RU') });
+  localStorage.setItem('herbalai_reviews', JSON.stringify(saved.slice(0, 30)));
+  document.getElementById('review-name').value = '';
+  document.getElementById('review-text').value = '';
+  renderReviews();
+});
 
 /* ================= ИИ-АССИСТЕНТ ================= */
 const answerArea = document.getElementById('answer-area');
@@ -520,7 +619,6 @@ function handleQuery(text, forcedState) {
   if (!text.trim()) return;
   answerArea.innerHTML = '';
 
-  /* Вопросы про противопоказания — строго из файла */
   if (contraIntent(text)) {
     const herb = findHerb(text);
     let html = '<div class="answer-card"><div class="ans-query">Ваш запрос: «' + escapeHtml(text) + '»</div>';
@@ -540,7 +638,6 @@ function handleQuery(text, forcedState) {
     return;
   }
 
-  /* Чувствительные периоды — особая фраза + общий чай для настроения */
   if (safetyTriggered(text)) {
     answerArea.innerHTML = `
       <div class="answer-card">
@@ -555,7 +652,6 @@ function handleQuery(text, forcedState) {
     return;
   }
 
-  /* Обычный ответ */
   const stateId = forcedState || detectState(text);
   if (!stateId) {
     answerArea.innerHTML = `
@@ -581,7 +677,6 @@ function handleQuery(text, forcedState) {
       <div class="ans-query">Ваш запрос: «${escapeHtml(text)}» · Состояние: <b>${st.label}</b></div>
       <div class="ans-block"><h4>Ваш чай</h4><p class="poem">${v.poem}</p></div>
       <div class="ans-block"><h4>Совет по завариванию</h4><p>Сбор: ${v.herbs}. Вода ${v.temp}, настаивать ${v.time}. Вкус — ${v.taste}. ${v.note}</p></div>
-      <p class="ans-variant">Это вариант чая ${idx + 1} из ${n}. Нажмите кнопку состояния ещё раз — и я предложу другой способ заваривания.</p>
       <div class="ans-block"><h4>Камень-талисман</h4><p>${stone.name} (стихия: ${stone.element}) — ${stone.prop}</p><p><b>Как использовать:</b> ${stone.ritual}</p></div>
       <div class="ans-block"><h4>Аффирмация</h4><p class="affirmation">«${stone.aff}»</p><p>${stone.affHow}</p></div>
       <button class="practice-btn">Добавить дыхательную практику</button>
@@ -632,6 +727,7 @@ document.getElementById('clear-history').addEventListener('click', () => {
   }
 });
 
+renderReviews();
 renderHistory();
 </script>
 </body>
