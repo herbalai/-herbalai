@@ -183,18 +183,6 @@ h2{
  gap:18px;
  margin-top:18px;
 }
-.feature-title{
- margin:10px 0 8px;
- font-size:22px;
-}
-.feature-icon{
- font-size:30px;
-}
-.feature-text{
- color:var(--muted);
- line-height:1.55;
- margin:0;
-}
 .herb-line{
  margin:6px 0;
  line-height:1.5;
@@ -269,22 +257,6 @@ h2{
 .input-row input:focus{
  border-color:var(--green);
 }
-.safety{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:10px;
- margin:14px 0;
-}
-.safety-label{
- display:flex;
- gap:8px;
- align-items:center;
- background:#fff;
- border:1px solid #e7ecdd;
- padding:10px 12px;
- border-radius:16px;
- line-height:1.35;
-}
 details{
  background:#fffdf5;
  border:1px solid var(--warn-border);
@@ -358,11 +330,14 @@ footer{
  <div class="hero card">
   <div class="badge">🌙 Для спокойствия, настроения и ритуалов</div>
 
-  <h1>Травы, кристаллы и добрые подсказки</h1>
+  <h1>Здравствуйте! 🌿</h1>
 
   <p>
-   HerbalAI подбирает травяной рецепт, камень-талисман, аффирмацию и дыхательную практику по вашему состоянию.
-   Ассистент работает строго по базам данных и не выдумывает новые рецепты.
+   Как приятно, что вы заглянули! HerbalAI — это тёплое и уютное пространство,
+   где травы и кристаллы дарят спокойствие и хорошее настроение.
+   Расскажите, как вы себя чувствуете сегодня, — и мы вместе подберём
+   мягкий ритуал для души: чашку ароматного чая, камень-талисман,
+   добрую аффирмацию и лёгкое дыхание.
   </p>
 
   <div class="warning" style="margin-top:16px;">
@@ -373,12 +348,8 @@ footer{
 
   <div class="actions">
    <button class="primary" data-page="assistant">Открыть ИИ-ассистента</button>
-   <button class="secondary" data-page="herbs">Смотреть рецепты</button>
-   <button class="secondary" data-page="crystals">Кристаллы</button>
   </div>
  </div>
-
- <div class="grid" id="features"></div>
 </section>
 
 <section id="herbs" class="page">
@@ -411,13 +382,6 @@ footer{
    Это не медицинские рекомендации.
   </div>
 
-  <div class="safety" aria-label="Факторы безопасности">
-   <label class="safety-label"><input type="checkbox" class="safety-flag"> Беременность или кормление грудью</label>
-   <label class="safety-label"><input type="checkbox" class="safety-flag"> Приём лекарств</label>
-   <label class="safety-label"><input type="checkbox" class="safety-flag"> Хронические болезни</label>
-   <label class="safety-label"><input type="checkbox" class="safety-flag"> Возраст до 18 лет</label>
-  </div>
-
   <div id="chat" class="chat-box" aria-live="polite"></div>
 
   <div class="quick-buttons" id="quickStates"></div>
@@ -428,7 +392,8 @@ footer{
   </div>
 
   <p class="small">
-   Если вы отметите чувствительный фактор или напишете о нём, ассистент не будет давать рецепт и попросит обратиться к специалисту.
+   Если в сообщении упомянуты беременность, приём лекарств, хронические болезни или возраст до 18 лет,
+   ассистент не даст рецепт и порекомендует обратиться к специалисту.
   </p>
  </div>
 </section>
@@ -651,15 +616,6 @@ const STATES = [
  }
 ];
 
-const FEATURES = [
- {icon:"🌿", title:"Настоящие рецепты", text:"Точные пропорции, температура воды и время настаивания из вашей базы."},
- {icon:"💎", title:"Камни-талисманы", text:"Для каждого состояния подобран камень, аффирмация и ритуал."},
- {icon:"🤖", title:"Дружелюбный ассистент", text:"Понимает простые запросы и отвечает только по базам данных."},
- {icon:"🌬️", title:"Дыхание и медитации", text:"К рецепту можно добавить мягкую дыхательную практику."},
- {icon:"🛡️", title:"Осторожность", text:"Есть противопоказания и предупреждение, что сайт не для лечения."},
- {icon:"✨", title:"Атмосферный дизайн", text:"Светлый ботанический стиль, мягкие карточки и живые листья."}
-];
-
 const REVIEWS = [
  {
   name:"Анна",
@@ -722,16 +678,6 @@ document.addEventListener("click", function(e){
   showPage(btn.dataset.page);
  }
 });
-
-function renderFeatures(){
- document.getElementById("features").innerHTML = FEATURES.map(f=>`
-  <article class="card">
-   <div class="feature-icon">${f.icon}</div>
-   <h3 class="feature-title">${f.title}</h3>
-   <p class="feature-text">${f.text}</p>
-  </article>
- `).join("");
-}
 
 function stoneByName(name){
  return STONES.find(s=>s.name===name) || {name:"",emoji:"💎",element:"",property:"",affirmation:"",ritual:""};
@@ -817,10 +763,6 @@ function addUser(text){
 
 function addBot(html){
  addMessage(html, "bot");
-}
-
-function hasSafetyChecked(){
- return document.querySelectorAll(".safety-flag:checked").length > 0;
 }
 
 function textHasSafety(text){
@@ -946,7 +888,7 @@ function noMatchHTML(){
 }
 
 function botReply(text){
- if(hasSafetyChecked() || textHasSafety(text)){
+ if(textHasSafety(text)){
   addBot(SAFETY_PHRASE);
   return;
  }
@@ -1000,16 +942,10 @@ document.getElementById("quickStates").addEventListener("click", function(e){
  if(!state) return;
 
  addUser(state.title);
-
- if(hasSafetyChecked()){
-  addBot(SAFETY_PHRASE);
- } else {
-  addBot(stateAnswerHTML(state));
- }
+ addBot(stateAnswerHTML(state));
 });
 
 createLeaves();
-renderFeatures();
 renderHerbs();
 renderCrystals();
 renderReviews();
