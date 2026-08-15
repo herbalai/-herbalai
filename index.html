@@ -710,7 +710,7 @@ eveBtn.addEventListener('click', () => {
   applyEvening(on);
 });
 
-/* ================= ЗВУК И ГОЛОС ================= */
+/* ================= ЗВУК И ГОЛОС (УЛУЧШЕННЫЙ) ================= */
 let audioCtx = null;
 function playChime() {
   try {
@@ -731,14 +731,73 @@ function playChime() {
     });
   } catch (e) {}
 }
+
 function speak(text) {
-  if (!('speechSynthesis' in window)) { alert('Ваш браузер не поддерживает озвучку.'); return; }
-  if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+  if (!('speechSynthesis' in window)) { 
+    alert('Ваш браузер не поддерживает озвучку.'); 
+    return; 
+  }
+  
+  // Если уже говорит — останавливаем
+  if (speechSynthesis.speaking) { 
+    speechSynthesis.cancel(); 
+    return; 
+  }
+
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'ru-RU'; u.rate = 0.9; u.pitch = 1.05;
-  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('ru'));
-  if (v) u.voice = v;
-  speechSynthesis.speak(u);
+  u.lang = 'ru-RU';
+  
+  // Настройки для более мягкого, спокойного и "человечного" звучания
+  u.rate = 0.85;  // Чуть медленнее обычного (более вдумчиво и плавно)
+  u.pitch = 0.95; // Чуть ниже стандартного тона (теплее и мягче)
+  u.volume = 1.0;
+
+  // Функция подбора лучшего женского голоса
+  const setVoice = () => {
+    const voices = speechSynthesis.getVoices();
+    if (!voices.length) return;
+
+    // Фильтруем только русские голоса
+    const ruVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ru'));
+    
+    // Список предпочтительных "приятных" женских движков (ищем по названиям)
+    const preferredKeywords = [
+      'irina', 'svetlana', 'milena', 'alena', 'katya', // Apple / MS
+      'google русский', 'google ru',                    // Google (Android/Chrome)
+      'microsoft irina', 'microsoft svetlana',          // Windows
+      'yandex'                                          // Яндекс
+    ];
+
+    let bestVoice = null;
+
+    // 1. Пытаемся найти голос из нашего списка предпочтений
+    for (const keyword of preferredKeywords) {
+      bestVoice = ruVoices.find(v => v.name.toLowerCase().includes(keyword));
+      if (bestVoice) break;
+    }
+
+    // 2. Если премиум-голоса не найдены, берем просто первый доступный женский/русский
+    if (!bestVoice && ruVoices.length > 0) {
+      // Часто женские голоса не имеют слова "male" в названии
+      bestVoice = ruVoices.find(v => !v.name.toLowerCase().includes('male')) || ruVoices[0];
+    }
+
+    if (bestVoice) {
+      u.voice = bestVoice;
+    }
+    
+    // Небольшая задержка перед стартом, чтобы браузер успел "прогреть" голосовой движок (убирает эффект проглатывания первого слога)
+    setTimeout(() => {
+      speechSynthesis.speak(u);
+    }, 100);
+  };
+
+  // В некоторых браузерах (особенно Chrome) голоса загружаются асинхронно
+  if (speechSynthesis.getVoices().length !== 0) {
+    setVoice();
+  } else {
+    speechSynthesis.onvoiceschanged = setVoice;
+  }
 }
 
 /* ================= ТРАВЫ (14) И КРИСТАЛЛЫ (13) ================= */
@@ -1220,7 +1279,7 @@ function renderRitual() {
   document.getElementById('streak').textContent = streak > 0 ? '🔥 ' + streak + ' дн.' : '';
 
   /* Сад спокойствия */
-  const stepEmoji = ['🌸', '💎', '🦋', '🍃'];
+  const stepEmoji = ['🌸', '💎', '🦋', ''];
   const flowers = ['🌼', '🌷', ''];
   const days = loadRitualDays();
   let g = '';
