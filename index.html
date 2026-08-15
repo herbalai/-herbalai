@@ -148,9 +148,6 @@ body.evening #leaves { display: none; }
 .ans-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .mini-btn { background: #eef3e6; border: 1px solid #cfdcc2; border-radius: 999px; padding: 7px 14px; cursor: pointer; color: #5a7052; font-size: .85rem; transition: .25s; }
 .mini-btn:hover { background: #dcead0; }
-.mood-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; color: #6b7a62; font-size: .9rem; }
-.mood-btn { border: none; background: transparent; font-size: 1.35rem; cursor: pointer; transition: transform .2s; }
-.mood-btn:hover { transform: scale(1.3); }
 
 /* ===== Ритуал дня + сад ===== */
 .ritual-box { background: #fff; border-radius: 20px; padding: 20px 22px; max-width: 860px; margin: 18px auto 0; box-shadow: 0 8px 24px rgba(90,112,82,.12); }
@@ -179,9 +176,16 @@ body.evening #leaves { display: none; }
 .fav-card p { margin-bottom: 8px; font-size: .93rem; }
 .fav-del { position: absolute; top: 10px; right: 12px; border: none; background: transparent; cursor: pointer; color: #b0673f; font-size: 1rem; }
 .fav-state { color: #7ba05b; font-weight: 600; font-size: .85rem; margin-bottom: 8px; }
-.diary-stats { text-align: center; font-size: 1.1rem; margin: 0 auto 18px; color: #5a7052; max-width: 640px; }
-.diary-item { background: #fff; border-radius: 12px; padding: 10px 16px; max-width: 640px; margin: 0 auto 8px; box-shadow: 0 3px 10px rgba(90,112,82,.08); display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; }
-.diary-item .d-time { color: #9aa891; font-size: .8rem; }
+
+/* Стили для нового дневника заметок */
+.diary-form { background: #fff; border-radius: 20px; padding: 22px; max-width: 640px; margin: 0 auto 26px; box-shadow: 0 8px 24px rgba(90,112,82,.12); display: flex; flex-direction: column; gap: 10px; }
+.diary-form textarea { border: 1px solid #cfdcc2; border-radius: 12px; padding: 12px 14px; font-family: inherit; font-size: .95rem; outline: none; background: #fbfdf8; min-height: 100px; resize: vertical; }
+.diary-form textarea:focus { border-color: #7ba05b; }
+.diary-form .cta-btn { align-self: flex-start; padding: 10px 22px; }
+.diary-item { background: #fff; border-radius: 16px; padding: 16px 20px; max-width: 640px; margin: 0 auto 12px; box-shadow: 0 4px 14px rgba(90,112,82,.08); position: relative; line-height: 1.55; }
+.diary-item p { font-size: .95rem; white-space: pre-wrap; margin-bottom: 8px; }
+.diary-item .d-time { display: block; text-align: right; color: #9aa891; font-size: .8rem; }
+.diary-del { position: absolute; top: 10px; right: 12px; border: none; background: transparent; cursor: pointer; color: #b0673f; font-size: 1rem; }
 
 /* ===== О нас / отзывы ===== */
 .about-box { background: #fff; border-radius: 20px; padding: 26px; max-width: 800px; margin: 0 auto; box-shadow: 0 8px 24px rgba(90,112,82,.12); line-height: 1.65; }
@@ -220,10 +224,10 @@ body.dark .hero-sub, body.dark .section-sub { color: #a9b89c; }
 body.dark .disclaimer { background: #2e2a1a; border-color: #5a4d2a; color: #e8dcae; }
 body.dark .card, body.dark .assistant-box, body.dark .about-box, body.dark .review-card,
 body.dark .review-form, body.dark .history-item, body.dark .ritual-box,
-body.dark .fav-card, body.dark .diary-item { background: #20261b; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+body.dark .fav-card, body.dark .diary-item, body.dark .diary-form { background: #20261b; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
 body.dark .card-body p, body.dark .card-body li, body.dark .about-box p,
 body.dark .review-card p, body.dark .ans-block p, body.dark .practice-box p,
-body.dark .history-item, body.dark .fav-card p, body.dark .diary-item { color: #c9d8bb; }
+body.dark .history-item, body.dark .fav-card p, body.dark .diary-item p { color: #c9d8bb; }
 body.dark .card-body h4 { color: #8fb36f; }
 body.dark .arrow { background: rgba(32,38,27,.9); border-color: #3c4a33; color: #a8c487; }
 body.dark .arrow:hover { background: #7ba05b; color: #fff; }
@@ -242,17 +246,16 @@ body.dark .shelf-btn.on { background: #7ba05b; color: #fff; border-color: #7ba05
 body.dark .practice-box { background: #24301d; }
 body.dark .ans-note, body.dark .history-time, body.dark .review-card span,
 body.dark .history-empty, body.dark .site-footer, body.dark .ans-query,
-body.dark .shelf-note, body.dark .mood-row, body.dark .d-time { color: #7d8a72; }
+body.dark .shelf-note, body.dark .d-time { color: #7d8a72; }
 body.dark .history-state, body.dark .fav-state { color: #8fb36f; }
 body.dark .ghost-btn { border-color: #3c4a33; color: #b6cf9e; }
-body.dark .review-form input, body.dark .review-form textarea { background: #1b2116; border-color: #3c4a33; color: #dcead0; }
+body.dark .review-form input, body.dark .review-form textarea, body.dark .diary-form textarea { background: #1b2116; border-color: #3c4a33; color: #dcead0; }
 body.dark .ritual-bar { background: #2a3322; }
 body.dark .ritual-step { background: #2a3322; border-color: #3c4a33; color: #b6cf9e; }
 body.dark .ritual-step:hover { background: #37452c; }
 body.dark .ritual-step.done { background: #7ba05b; color: #fff; border-color: #7ba05b; }
 body.dark .ritual-arrow { color: #7d8a72; }
 body.dark .ritual-note { color: #8fb36f; }
-body.dark .diary-stats { color: #a8c487; }
 body.dark .streak { color: #ff9d5c; }
 
 /* ===== ТИХИЙ ВЕЧЕР ===== */
@@ -267,10 +270,10 @@ body.evening .tab-btn { color: #d9b28c; }
 body.evening .tab-btn.active { background: #a05f2c; color: #fff; }
 body.evening .hero-sub, body.evening .section-sub, body.evening .card-body p, body.evening .card-body li,
 body.evening .ans-block p, body.evening .about-box p, body.evening .history-item,
-body.evening .fav-card p, body.evening .diary-item, body.evening .review-card p { color: #d9c1ac; }
+body.evening .fav-card p, body.evening .diary-item p, body.evening .review-card p { color: #d9c1ac; }
 body.evening .card, body.evening .assistant-box, body.evening .about-box, body.evening .review-card,
 body.evening .review-form, body.evening .history-item, body.evening .ritual-box,
-body.evening .fav-card, body.evening .diary-item { background: #2a1b15; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+body.evening .fav-card, body.evening .diary-item, body.evening .diary-form { background: #2a1b15; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
 body.evening .answer-card { background: #33211a; border-color: #4a3226; }
 body.evening .poem { color: #e6c9a8; }
 body.evening .affirmation { color: #cfa8e8; }
@@ -279,7 +282,7 @@ body.evening .ans-warning { background: #3a2018; border-color: #6b3a2a; color: #
 body.evening .state-btn, body.evening .mini-btn, body.evening .practice-btn,
 body.evening .shelf-btn, body.evening .ritual-step { background: #3a2419; border-color: #54382a; color: #d9b28c; }
 body.evening .state-btn:hover, body.evening .tab-btn:hover, body.evening .mini-btn:hover { background: rgba(160,95,44,.35); }
-body.evening .chat-input-row input, body.evening .review-form input, body.evening .review-form textarea { background: #241610; border-color: #54382a; color: #f0dcc8; }
+body.evening .chat-input-row input, body.evening .review-form input, body.evening .review-form textarea, body.evening .diary-form textarea { background: #241610; border-color: #54382a; color: #f0dcc8; }
 body.evening .practice-box { background: #3a2a1c; }
 body.evening .arrow { background: rgba(42,27,21,.9); border-color: #54382a; color: #e0a35c; }
 body.evening .dot { background: #54382a; }
@@ -287,11 +290,11 @@ body.evening .dot.active { background: #a05f2c; }
 body.evening .ritual-bar { background: #3a2419; }
 body.evening .ritual-fill { background: linear-gradient(90deg, #d9a05b, #a05f2c); }
 body.evening .ritual-step.done, body.evening .shelf-btn.on { background: #a05f2c; color: #fff; border-color: #a05f2c; }
-body.evening .ritual-note, body.evening .diary-stats, body.evening .history-state, body.evening .fav-state { color: #d9a05b; }
+body.evening .ritual-note, body.evening .history-state, body.evening .fav-state { color: #d9a05b; }
 body.evening .streak { color: #ff9d5c; }
 body.evening .history-time, body.evening .ans-note, body.evening .site-footer, body.evening .review-card span,
 body.evening .history-empty, body.evening .ans-query, body.evening .shelf-note,
-body.evening .mood-row, body.evening .d-time, body.evening .ritual-arrow { color: #a98d74; }
+body.evening .d-time, body.evening .ritual-arrow { color: #a98d74; }
 body.evening .ghost-btn { border-color: #54382a; color: #d9b28c; }
 body.evening .cta-btn, body.evening #send-btn { background: #a05f2c; }
 body.evening .g-hint { color: #a98d74; }
@@ -394,11 +397,16 @@ body.evening .g-hint { color: #a98d74; }
       <div id="favs-list"></div>
     </section>
 
-    <!-- ДНЕВНИК -->
+    <!-- ДНЕВНИК (ОБНОВЛЕН) -->
     <section id="diary" class="tab">
       <h2 class="section-title">Дневник настроения</h2>
-      <p class="section-sub">Приватные заметки: как вы себя чувствовали, когда обращались к ассистенту. Хранится только в вашем браузере.</p>
-      <div class="diary-stats" id="diary-stats"></div>
+      <p class="section-sub">Ваши личные мысли и заметки. Хранятся только в вашем браузере.</p>
+      
+      <div class="diary-form">
+        <textarea id="diary-input" placeholder="Как прошёл ваш день? Что вы чувствуете сейчас? Запишите свои мысли здесь..."></textarea>
+        <button id="diary-submit" class="cta-btn">Сохранить заметку</button>
+      </div>
+      
       <div id="diary-list"></div>
     </section>
 
@@ -895,12 +903,12 @@ document.querySelectorAll('#crystals-track .shelf-btn').forEach(b => b.addEventL
 }));
 updateShelfUI();
 
-/* ================= ОТЗЫВЫ ================= */
+/* ================= ОТЗЫВЫ (БЕЗ ВОЗРАСТА) ================= */
 const PRESET_REVIEWS = [
-  { n: 'Алёна, 27', t: 'Часто запрашиваю вечерние рецепты у ассистента — чай из ромашки с лавандой чудесный, а аффирмации реально поднимают настроение.' },
-  { n: 'Мария, 34', t: 'Обожаю вкладку про кристаллы! Выбрала себе аметист. Сайт очень уютный, как маленькое зелёное святилище.' },
-  { n: 'Дмитрий, 41', t: 'Удобный ассистент: нажимаю «Стресс» — получаю готовый рецепт и дыхательную практику. Просто и приятно.' },
-  { n: 'Ольга, 22', t: 'Красивый дизайн, плавающие листики на фоне завораживают. Захожу за новыми рецептами снова и снова!' }
+  { n: 'Алёна', t: 'Часто запрашиваю вечерние рецепты у ассистента — чай из ромашки с лавандой чудесный, а аффирмации реально поднимают настроение.' },
+  { n: 'Мария', t: 'Обожаю вкладку про кристаллы! Выбрала себе аметист. Сайт очень уютный, как маленькое зелёное святилище.' },
+  { n: 'Дмитрий', t: 'Удобный ассистент: нажимаю «Стресс» — получаю готовый рецепт и дыхательную практику. Просто и приятно.' },
+  { n: 'Ольга', t: 'Красивый дизайн, плавающие листики на фоне завораживают. Захожу за новыми рецептами снова и снова!' }
 ];
 function renderReviews() {
   const saved = JSON.parse(localStorage.getItem('herbalai_reviews') || '[]');
@@ -999,36 +1007,48 @@ function renderFavs() {
   }));
 }
 
-/* ---------- Дневник настроения ---------- */
-const MOODS = ['😞', '', '🙂', '😌'];
-function loadDiary() { try { return JSON.parse(localStorage.getItem('herbalai_diary')) || []; } catch (e) { return []; } }
-function saveDiaryEntry(stateLabel, m) {
+/* ---------- Дневник заметок (ОБНОВЛЕНО) ---------- */
+function loadDiary() { try { return JSON.parse(localStorage.getItem('herbalai_diary_notes')) || []; } catch (e) { return []; } }
+function saveDiaryNote(text) {
   const d = loadDiary();
   d.unshift({
-    t: new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
-    s: stateLabel, m
+    t: new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }),
+    text: text
   });
-  localStorage.setItem('herbalai_diary', JSON.stringify(d.slice(0, 60)));
+  localStorage.setItem('herbalai_diary_notes', JSON.stringify(d.slice(0, 100)));
 }
 function renderDiary() {
   const d = loadDiary();
-  const stats = document.getElementById('diary-stats');
   const list = document.getElementById('diary-list');
   if (!d.length) {
-    stats.textContent = '';
-    list.innerHTML = '<p class="history-empty">Дневник пока пуст. Отметьте настроение в ответе ассистента — и здесь появятся ваши заметки.</p>';
+    list.innerHTML = '<p class="history-empty">Дневник пока пуст. Напишите свою первую заметку выше.</p>';
     return;
   }
-  const counts = MOODS.map(m => d.filter(x => x.m === m).length);
-  stats.textContent = 'Ваша палитра настроений: ' + MOODS.map((m, i) => m + ' ' + counts[i]).join(' · ');
-  list.innerHTML = d.slice(0, 14).map(x => `
+  list.innerHTML = d.map((x, i) => `
     <div class="diary-item">
-      <span>${MOODS[x.m] || '🙂'} · ${escapeHtml(x.s)}</span>
+      <button class="diary-del" data-i="${i}" title="Удалить заметку">✖</button>
+      <p>${escapeHtml(x.text)}</p>
       <span class="d-time">${x.t}</span>
     </div>`).join('');
+    
+  list.querySelectorAll('.diary-del').forEach(b => b.addEventListener('click', () => {
+    const arr = loadDiary();
+    arr.splice(+b.dataset.i, 1);
+    localStorage.setItem('herbalai_diary_notes', JSON.stringify(arr));
+    renderDiary();
+  }));
 }
 
-/* ---------- Главный обработчик ---------- */
+document.getElementById('diary-submit').addEventListener('click', () => {
+  const input = document.getElementById('diary-input');
+  const text = input.value.trim();
+  if (!text) { alert('Пожалуйста, напишите текст заметки.'); return; }
+  saveDiaryNote(text);
+  input.value = '';
+  renderDiary();
+});
+
+/* ---------- Главный обработчик (БЕЗ БЛОКА НАСТРОЕНИЯ) ---------- */
 function handleQuery(text, forcedState) {
   if (!text.trim()) return;
   answerArea.innerHTML = '';
@@ -1102,6 +1122,7 @@ function handleQuery(text, forcedState) {
   const stoneLine = stone.name + ' (стихия: ' + stone.element + ') — ' + stone.prop + ' Как использовать: ' + stone.ritual;
   const affLine = '«' + aff.t + '» ' + aff.h;
 
+  // В HTML ответа убран блок mood-row
   answerArea.innerHTML = `
     <div class="answer-card">
       <div class="ans-query">Ваш запрос: «${escapeHtml(text)}» · Состояние: <b>${st.label}</b></div>
@@ -1115,9 +1136,6 @@ function handleQuery(text, forcedState) {
         <button class="mini-btn copy-btn">📋 Скопировать рецепт</button>
         <button class="mini-btn fav-btn">🤍 В избранное</button>
         <button class="mini-btn listen-btn">🎧 Прослушать аффирмацию</button>
-      </div>
-      <div class="mood-row"><span>Как вы себя чувствуете сейчас?</span>
-        ${MOODS.map((m, i) => '<button class="mood-btn" data-m="' + i + '">' + m + '</button>').join('')}
       </div>
       <div class="ans-note">Не является медицинской рекомендацией.</div>
     </div>`;
@@ -1146,12 +1164,6 @@ function handleQuery(text, forcedState) {
   };
 
   answerArea.querySelector('.listen-btn').onclick = () => speak(aff.t);
-
-  const moodRow = answerArea.querySelector('.mood-row');
-  moodRow.querySelectorAll('.mood-btn').forEach(b => b.addEventListener('click', () => {
-    saveDiaryEntry(st.label, +b.dataset.m);
-    moodRow.innerHTML = '<span>Настроение сохранено 🌿 Спасибо, что вы здесь.</span>';
-  }));
 
   playChime();
   saveHistory(text, st.label);
